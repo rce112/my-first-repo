@@ -1,0 +1,16 @@
+{
+  "variable_section_count": {
+    "min": 2,
+    "max": 3
+  },
+  "similarity_threshold": 0.72,
+  "output_shortcodes": {
+    "css": "",
+    "cta": "[ac3_cta]",
+    "links": "[ac3_link]"
+  },
+  "wordpress": {
+    "post_type": "pages",
+    "status": "draft"
+  }
+}

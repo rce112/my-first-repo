@@ -1,0 +1,2 @@
+# No required third-party packages.
+# The generator uses only the Python standard library.

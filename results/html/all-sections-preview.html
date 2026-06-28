@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AC3 전체 섹션 디자인 미리보기</title>
+<style>
+/* ac3 */
+body.ac3-page,
+body:has(.ac3-root){margin:0;padding:0;overflow-x:hidden;background:radial-gradient(circle at 15% 75%,rgba(232,75,181,.08),transparent 28%),linear-gradient(180deg,#070814 0%,#04050a 100%)}
+body.ac3-page .entry-header,
+body:has(.ac3-root) .entry-header,
+body.ac3-page .entry-title,
+body:has(.ac3-root) .entry-title,
+body.ac3-page h1.entry-title,
+body:has(.ac3-root) h1.entry-title,
+body.ac3-page .ast-page-title,
+body:has(.ac3-root) .ast-page-title,
+body.ac3-page .page-title,
+body:has(.ac3-root) .page-title{display:none}
+body.ac3-page .entry-content,
+body:has(.ac3-root) .entry-content,
+body.ac3-page .post .entry-content,
+body:has(.ac3-root) .post .entry-content{margin:0;padding:0}
+body.ac3-page .entry-content>.wp-block-shortcode:has(>.ac3-root),
+body:has(.ac3-root) .entry-content>.wp-block-shortcode:has(>.ac3-root),
+body.ac3-page .wp-block-post-content>.wp-block-shortcode:has(>.ac3-root),
+body:has(.ac3-root) .wp-block-post-content>.wp-block-shortcode:has(>.ac3-root){width:100vw;max-width:100vw;margin:0 calc(50% - 50vw);padding:0;overflow:visible;background:#04050a}
+body.ac3-page .entry-content>.wp-block-shortcode:has(>.ac3-root)>*,
+body:has(.ac3-root) .entry-content>.wp-block-shortcode:has(>.ac3-root)>*,
+body.ac3-page .wp-block-post-content>.wp-block-shortcode:has(>.ac3-root)>*,
+body:has(.ac3-root) .wp-block-post-content>.wp-block-shortcode:has(>.ac3-root)>*{max-width:none}
+body.ac3-page .entry-content>.ac3-root,
+body:has(.ac3-root) .entry-content>.ac3-root,
+body.ac3-page .post .entry-content>.ac3-root,
+body:has(.ac3-root) .post .entry-content>.ac3-root,
+body.ac3-page .wp-block-post-content>.ac3-root,
+body:has(.ac3-root) .wp-block-post-content>.ac3-root{width:100vw;max-width:100vw;margin:0 calc(50% - 50vw);background:#04050a}
+
+.ac3-root{
+  --ac3-card-bg:linear-gradient(145deg,rgba(20,22,43,.78),rgba(13,14,28,.93));
+  --ac3-card-border:rgba(255,255,255,.065);
+  --ac3-text:#fff;
+  --ac3-muted:#b8c3df;
+  --ac3-pink:#e84bb5;
+  --ac3-blue:#5cc8f6;
+  --ac3-purple:#7d63f0;
+  --ac3-glow-pink:0 0 16px rgba(232,75,181,.20);
+  --ac3-glow-blue:0 0 16px rgba(92,200,246,.20);
+  position:relative;
+  isolation:isolate;
+  color:var(--ac3-text);
+  background:#04050a;
+  font-family:"Pretendard","Noto Sans KR",Arial,sans-serif;
+  width:100%;
+  max-width:none;
+  margin-left:0;
+  margin-right:0;
+  min-height:100vh;
+  overflow-x:clip;
+  padding-bottom:40px;
+}
+.ac3-root-has-cta{padding-bottom:88px}
+.ac3-root *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.ac3-root a{text-decoration:none}
+.ac3-wrap{position:relative;z-index:1;padding-top:68px}
+.ac3-container{width:min(1000px,calc(100% - 40px));margin:0 auto}
+.ac3-topbar{position:fixed;top:0;left:0;right:0;z-index:99980;background:rgba(4,5,10,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.055);overflow:hidden}
+.ac3-topbar::before{content:"";position:absolute;left:-30%;bottom:0;width:42%;height:2px;border-radius:999px;background:linear-gradient(90deg,rgba(232,75,181,0),rgba(232,75,181,.58),rgba(92,200,246,.54),rgba(92,200,246,0));box-shadow:0 0 12px rgba(232,75,181,.16),0 0 12px rgba(92,200,246,.13);opacity:.46;animation:ac3TopbarSweep 4.8s ease-in-out infinite;pointer-events:none}
+.admin-bar .ac3-topbar{top:32px}
+.ac3-topbar-inner{display:flex;align-items:center;justify-content:space-between;height:68px;gap:18px;padding:0 76px 0 18px}
+.ac3-brand{display:flex;align-items:center;gap:12px;min-width:0;height:100%}
+.ac3-brand-badge{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,rgba(232,75,181,.14),rgba(92,200,246,.13));border:1px solid rgba(255,255,255,.09);color:#fff;font-size:18px;font-weight:900;line-height:1}
+.ac3-icon-label{display:inline-flex;align-items:center;justify-content:center;gap:.36em;direction:ltr;unicode-bidi:isolate}
+.ac3-ui-icon{display:inline-block;flex:0 0 auto;line-height:1;direction:ltr;unicode-bidi:isolate}
+.ac3-icon-text{display:inline-block;min-width:0}
+.ac3-brand-text{min-width:0}
+.ac3-brand-title{font-weight:800;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac3-nav{display:flex;align-items:center;gap:20px;height:100%;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+.ac3-nav::-webkit-scrollbar{display:none}
+.ac3-nav-link{color:#a8adb7;font-size:14px;font-weight:600;white-space:nowrap;transition:color .18s ease}
+.ac3-nav-link:hover{color:#eceff5}
+.ac3-hero{position:relative;display:block;width:100vw;min-height:560px;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:112px 0 128px;overflow:hidden;background:#04050a}
+.ac3-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(5,6,18,.82),rgba(5,6,18,.54) 48%,rgba(5,6,18,.30)),var(--ac3-hero-bg);background-size:cover;background-position:center 18%;background-repeat:no-repeat;filter:brightness(.72) saturate(.82);-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.72) 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 64%,rgba(0,0,0,.72) 80%,transparent 100%)}
+.ac3-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(4,5,10,.14) 0%,rgba(4,5,10,.10) 42%,rgba(4,5,10,.72) 84%,#04050a 100%),linear-gradient(90deg,rgba(4,5,10,.40),transparent 46%,rgba(4,5,10,.24));pointer-events:none}
+.ac3-hero-media{position:relative;z-index:1;display:flex;width:min(1000px,calc(100% - 40px));min-height:360px;margin:0 auto;flex-direction:column;justify-content:space-between;padding:0;border:0;border-radius:0;background:none;overflow:visible;box-shadow:none}
+.ac3-hero-content{position:relative;z-index:1;display:flex;max-width:720px;flex-direction:column;gap:18px}
+.ac3-hero-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ac3-eyebrow{display:inline-flex;width:max-content;max-width:100%;padding:6px 12px;border-radius:20px;background:rgba(232,75,181,.045);border:1px solid rgba(232,75,181,.12);color:rgba(244,162,220,.78);font-size:12px;font-weight:650;line-height:1.3}
+.ac3-hero-title{margin:0;color:#fff;font-size:clamp(32px,8vw,48px);font-weight:900;line-height:1.2;letter-spacing:0;word-break:keep-all}
+.ac3-title-line{display:inline}
+.ac3-accent{background:linear-gradient(90deg,#f4a2dc,#9fdaf7);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ac3-hero-desc{max-width:760px;margin:0;color:#dbe7ff;font-size:16px;line-height:1.7;text-shadow:0 2px 12px rgba(0,0,0,.74);word-break:keep-all}
+.ac3-hero-points{position:relative;z-index:1;display:grid;width:min(1000px,calc(100% - 40px));grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:34px auto 0}
+.ac3-point-card{position:relative;overflow:hidden;padding:16px;border-radius:16px;background:rgba(255,255,255,.028);border:1px solid rgba(255,255,255,.045);animation:ac3GlassFloat 6.8s ease-in-out infinite}
+.ac3-point-card:nth-child(2){background:linear-gradient(145deg,rgba(255,255,255,.048),rgba(255,255,255,.024));border-color:rgba(255,255,255,.075);box-shadow:0 10px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.055);animation:none}
+.ac3-point-card:nth-child(3){animation-delay:2.6s}
+.ac3-point-card::after{content:"";position:absolute;inset:-35%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.1) 48%,rgba(255,255,255,.03) 56%,transparent 72%);transform:translateX(-55%) rotate(10deg);opacity:0;pointer-events:none;animation:ac3GlassShine 6.8s ease-in-out infinite}
+.ac3-point-card:nth-child(2)::after{content:none}
+.ac3-point-title{display:block;margin-bottom:6px;color:#fff;font-size:15px;line-height:1.35}
+.ac3-point-title .ac3-icon-label{justify-content:flex-start}
+.ac3-point-text{display:block;color:var(--ac3-muted);font-size:13px;line-height:1.45;word-break:keep-all}
+.ac3-section{position:relative;padding:40px 0}
+.ac3-generated-hero:not(.ac3-hero){position:relative;width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);padding:96px 0 104px;overflow:hidden;background:linear-gradient(135deg,#050612 0%,#0b0d1b 54%,#160915 100%)}
+.ac3-generated-hero:not(.ac3-hero)::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(232,75,181,.14),transparent 38%,rgba(92,200,246,.10)),linear-gradient(to bottom,rgba(255,255,255,.05),transparent 52%,rgba(4,5,10,.88));pointer-events:none}
+.ac3-generated-hero:not(.ac3-hero) .ac3-generated-hero-main{position:relative;z-index:1;display:flex;width:min(1000px,calc(100% - 40px));max-width:720px;margin:0 auto;flex-direction:column;gap:18px}
+.ac3-generated-hero:not(.ac3-hero) .ac3-brand-badge{margin-bottom:2px}
+.ac3-generated-hero:not(.ac3-hero) .ac3-chips{margin-top:2px}
+.ac3-generated-hero:not(.ac3-hero) .ac3-chip{border-width:.5px;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.20);box-shadow:0 8px 18px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.10);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.36);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.ac3-generated-hero .ac3-hero-points{margin-top:34px}
+.ac3-generated-root{padding:0 0 80px}
+.ac3-generated-root .ac3-container{padding-top:0}
+.ac3-generated-section{padding:34px 0}
+.ac3-generated-section>.ac3-card{margin:0}
+.ac3-generated-section .ac3-card h3:first-child{margin-top:0}
+.ac3-section-aux{margin:16px 0;padding:34px 24px 42px;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.014));border:1px solid rgba(255,255,255,.055)}
+.ac3-section-head{position:relative;margin-bottom:24px}
+.ac3-section-head::before{content:"SECTION";display:inline-flex;align-items:center;min-height:22px;margin-bottom:10px;padding:0 9px;border-radius:999px;background:rgba(92,200,246,.075);border:1px solid rgba(92,200,246,.16);color:#9bd8f3;font-size:10.5px;font-weight:850;line-height:1;letter-spacing:.08em}
+.ac3-section-business .ac3-section-head::before{content:"SYSTEM"}
+.ac3-section-route .ac3-section-head::before{content:"ROUTE"}
+.ac3-generated-section-usecase .ac3-section-head::before{content:"CASE"}
+.ac3-section-price .ac3-section-head::before{content:"PRICE"}
+.ac3-section-aux .ac3-section-head::before{content:"CHECK"}
+.ac3-section-checklist .ac3-section-head::before{content:"CHECK"}
+.ac3-section-promise .ac3-section-head::before{content:"PROMISE"}
+.ac3-section-first-guide .ac3-section-head::before{content:"GUIDE"}
+.ac3-section-faq .ac3-section-head::before{content:"FAQ"}
+.ac3-section-title{position:relative;margin:0 0 12px;padding-left:13px;color:#fff;font-size:clamp(24px,6vw,32px);font-weight:850;line-height:1.25;letter-spacing:0;word-break:keep-all}
+.ac3-section-title::before{content:"";position:absolute;left:0;top:.2em;width:2px;height:1em;border-radius:999px;background:linear-gradient(180deg,rgba(232,75,181,.68),rgba(92,200,246,.58))}
+.ac3-section-title::after{content:none}
+.ac3-title-accent{display:inline;background:linear-gradient(90deg,#f4a2dc,#9fdaf7);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ac3-section-desc{margin:0;color:var(--ac3-muted);font-size:15px;line-height:1.65;word-break:keep-all}
+.ac3-card{width:100%;padding:24px;border:1px solid var(--ac3-card-border);border-radius:18px;background:var(--ac3-card-bg);box-shadow:0 10px 26px rgba(0,0,0,.34);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.ac3-card-note,.ac3-region-strip{margin-top:16px}
+.ac3-card p{margin:0;color:#c7d2ee;font-size:14px;line-height:1.8;word-break:keep-all}
+.ac3-card p+p{margin-top:10px}
+.ac3-card strong,.ac3-card b{color:#fff;font-weight:850}
+.ac3-card-title,.ac3-mini-title{margin:0 0 14px;color:#fff;font-size:18px;font-weight:800;line-height:1.35;letter-spacing:0;word-break:keep-all}
+.ac3-card-title:not(:first-child){margin-top:18px}
+.ac3-common-card{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 64px;padding:28px 36px 38px;border-radius:24px;background:linear-gradient(145deg,rgba(20,22,43,.82),rgba(11,12,24,.95))}
+.ac3-common-card-featured{border-color:rgba(232,75,181,.12);background:radial-gradient(circle at 12% 0,rgba(232,75,181,.10),transparent 38%),radial-gradient(circle at 100% 100%,rgba(92,200,246,.07),transparent 42%),linear-gradient(145deg,rgba(22,21,42,.88),rgba(9,11,23,.97));box-shadow:0 18px 42px rgba(0,0,0,.38),0 0 18px rgba(232,75,181,.055),inset 0 1px 0 rgba(255,255,255,.055)}
+.ac3-common-card-featured::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(232,75,181,.24),rgba(92,200,246,.18));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.55}
+.ac3-common-count-0{display:block}
+.ac3-common-count-0 .ac3-common-head{max-width:780px;margin:0;text-align:left;transform:none}
+.ac3-common-summary{margin:14px 0 0;color:#c7d2ee;font-size:15px;line-height:1.75;word-break:keep-all}
+.ac3-common-count-1::before,.ac3-common-count-3::before{content:"";position:absolute;left:50%;top:50%;width:1px;height:min(58%,220px);transform:translate(-50%,-50%);background:linear-gradient(180deg,transparent,rgba(255,255,255,.30),transparent);pointer-events:none}
+.ac3-common-count-3{row-gap:46px}
+.ac3-common-head{margin:0 0 30px;transform:translateY(-16px)}
+.ac3-common-head::after{display:none}
+.ac3-common-badge{display:inline-flex;align-items:center;min-height:24px;margin:0 0 18px;padding:0 10px;border-radius:999px;background:rgba(92,200,246,.075);border:1px solid rgba(92,200,246,.16);color:#9bd8f3;font-size:11px;font-weight:850;line-height:1;letter-spacing:.08em}
+.ac3-common-section-title{margin:0;color:#fff;font-size:19px;font-weight:850;line-height:1.35;letter-spacing:0;word-break:keep-all}
+.ac3-card .ac3-common-desc{margin:10px 0 0;color:#c7d2ee;font-size:15px;line-height:1.75;word-break:keep-all}
+.ac3-common-grid{display:contents}
+.ac3-common-block{position:relative;min-width:0}
+.ac3-common-count-2 .ac3-common-head{grid-column:1 / -1;width:calc((100% - 64px) / 2)}
+.ac3-common-count-2 .ac3-common-block{align-self:center}
+.ac3-common-count-2 .ac3-common-block:nth-child(even)::before{content:"";position:absolute;left:-32px;top:50%;width:1px;height:min(118%,180px);transform:translateY(-50%);background:linear-gradient(180deg,transparent,rgba(255,255,255,.30),transparent);pointer-events:none}
+.ac3-common-count-1 .ac3-common-block:first-child,.ac3-common-count-3 .ac3-common-block:first-child{padding-top:18px}
+.ac3-common-title{margin:0 0 10px;color:#fff;font-size:18px;font-weight:800;line-height:1.35;letter-spacing:0;word-break:keep-all}
+.ac3-common-block p{margin:0;color:#c7d2ee;font-size:15px;line-height:1.75;word-break:keep-all}
+.ac3-grid-2{display:grid;grid-template-columns:1fr;gap:22px}
+.ac3-business-grid{align-items:stretch}
+.ac3-section-business .ac3-grid-2 .ac3-card{min-height:210px;padding:30px 40px;border:1px solid rgba(255,255,255,.075);border-radius:26px;background:linear-gradient(145deg,rgba(20,22,43,.82),rgba(11,12,24,.95));box-shadow:0 16px 40px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.045);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.ac3-section-business .ac3-grid-2 .ac3-card:nth-child(2){background:radial-gradient(circle at 0 0,rgba(92,200,246,.075),transparent 34%),linear-gradient(145deg,rgba(20,22,43,.82),rgba(11,12,24,.95))}
+.ac3-section-business .ac3-grid-2 .ac3-card .ac3-card-title{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:21px}
+.ac3-card-icon{display:inline-flex;align-items:center;justify-content:center;line-height:1}
+.ac3-business-card .ac3-list{gap:14px}
+.ac3-business-card .ac3-list li{padding-left:24px;color:#d7deef;font-size:17px;line-height:1.6}
+.ac3-business-card .ac3-list li::before{top:.65em;width:8px;height:8px;background:#44c8ff;box-shadow:0 0 16px rgba(68,200,255,.34)}
+.ac3-section-business .ac3-grid-2 .ac3-card:nth-child(2) .ac3-list li::before{background:#44c8ff}
+.ac3-list,.ac3-steps{display:flex;flex-direction:column;gap:12px;margin:0;padding:0;list-style:none}
+.ac3-list li,.ac3-steps li{position:relative;margin:0;color:#e2e8f0;font-size:15px;line-height:1.55;word-break:keep-all}
+.ac3-list li{padding-left:16px}
+.ac3-list li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:rgba(92,200,246,.82);box-shadow:none}
+.ac3-steps{counter-reset:ac3-step}
+.ac3-steps li{counter-increment:ac3-step;min-height:48px;padding:12px 14px 12px 54px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06)}
+.ac3-steps li::before{content:counter(ac3-step,decimal-leading-zero);position:absolute;left:12px;top:50%;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:999px;transform:translateY(-50%);background:linear-gradient(135deg,rgba(232,75,181,.86),rgba(92,200,246,.86));color:#fff;font-size:12px;font-weight:900}
+.ac3-card-featured{margin-bottom:16px}
+.ac3-card-featured{position:relative;border-color:rgba(232,75,181,.15);box-shadow:0 12px 30px rgba(0,0,0,.40),0 0 18px rgba(232,75,181,.055),0 0 18px rgba(92,200,246,.05)}
+.ac3-card-featured::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,rgba(232,75,181,.32),rgba(92,200,246,.28));-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.55}
+.ac3-image-carousel{position:relative;margin-top:46px;perspective:1000px;perspective-origin:50% 45%}
+.ac3-carousel-track{--ac3-cube-depth:500px;--ac3-cube-depth-negative:-500px;position:relative;display:block;min-height:220px;aspect-ratio:16/9;transform:translateZ(var(--ac3-cube-depth-negative)) rotateY(0deg);transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.45,0,.55,1);will-change:transform}
+.ac3-carousel-track.ac3-cube-resetting{transition:none}
+.ac3-carousel-track.ac3-cube-animate-next{transform:translateZ(var(--ac3-cube-depth-negative)) rotateY(-90deg)}
+.ac3-carousel-track.ac3-cube-animate-prev{transform:translateZ(var(--ac3-cube-depth-negative)) rotateY(90deg)}
+.ac3-inline-image.ac3-carousel-slide{position:absolute;inset:0;margin:0;opacity:0;pointer-events:none;backface-visibility:hidden;transform-style:preserve-3d;transition:opacity .24s ease,filter 1.8s ease}
+.ac3-inline-image.ac3-carousel-slide.ac3-cube-front,.ac3-inline-image.ac3-carousel-slide.ac3-cube-side-next,.ac3-inline-image.ac3-carousel-slide.ac3-cube-side-prev{opacity:1;pointer-events:auto}
+.ac3-image-carousel:not([data-ac3-carousel-ready="1"]) .ac3-carousel-slide:first-child{opacity:1;pointer-events:auto;transform:rotateY(0deg) translateZ(var(--ac3-cube-depth))}
+.ac3-inline-image.ac3-carousel-slide.ac3-cube-front{filter:brightness(1.02) saturate(1.04);transform:rotateY(0deg) translateZ(var(--ac3-cube-depth))}
+.ac3-inline-image.ac3-carousel-slide.ac3-cube-side-next{filter:brightness(.68) saturate(.88);transform:rotateY(90deg) translateZ(var(--ac3-cube-depth))}
+.ac3-inline-image.ac3-carousel-slide.ac3-cube-side-prev{filter:brightness(.76) saturate(.92);transform:rotateY(-90deg) translateZ(var(--ac3-cube-depth))}
+.ac3-carousel-controls{position:absolute;inset:0;z-index:4;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.ac3-inline-image.ac3-carousel-slide.ac3-cube-front .ac3-carousel-controls{opacity:1}
+.ac3-image-carousel:not([data-ac3-carousel-ready="1"]) .ac3-carousel-slide:first-child .ac3-carousel-controls{opacity:1}
+.ac3-carousel-arrow{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:42px;height:72px;border:0;border-radius:10px;transform:translateY(-50%);background:transparent;color:rgba(255,255,255,.82);font-size:54px;font-weight:260;line-height:1;cursor:pointer;text-shadow:0 3px 16px rgba(0,0,0,.78);box-shadow:none;outline:0;transition:color .18s ease,opacity .18s ease,transform .18s ease}
+.ac3-carousel-arrow:hover,.ac3-carousel-arrow:focus,.ac3-carousel-arrow:active{background:transparent;color:#fff;transform:translateY(-50%) scale(1.03)}
+.ac3-carousel-arrow-prev{left:18px}
+.ac3-carousel-arrow-next{right:18px}
+.ac3-carousel-controls .ac3-carousel-arrow{pointer-events:auto}
+.ac3-inline-image{position:relative;display:block;min-height:220px;margin:18px 0 0;border:1px solid rgba(255,255,255,.075);border-radius:18px;background:linear-gradient(145deg,rgba(18,20,40,.82),rgba(10,11,22,.94));overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.06)}
+.ac3-single-image{margin-top:46px}
+.ac3-inline-image img{position:relative;z-index:0;display:block;width:100%;height:100%;min-height:220px;object-fit:cover}
+.ac3-inline-image::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 22%,transparent 72%,rgba(0,0,0,.22));pointer-events:none}
+.ac3-inline-image::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;border:1px solid rgba(255,255,255,.11);background:linear-gradient(90deg,rgba(255,255,255,.075),transparent 18%,transparent 78%,rgba(0,0,0,.22));box-shadow:inset 18px 0 28px rgba(255,255,255,.04),inset -26px 0 36px rgba(0,0,0,.22);pointer-events:none}
+.ac3-inline-image.ac3-cube-side-next::after{background:linear-gradient(90deg,rgba(0,0,0,.44),rgba(0,0,0,.16) 40%,rgba(255,255,255,.08));box-shadow:inset 0 0 0 2px rgba(0,0,0,.34),inset -34px 0 42px rgba(0,0,0,.38)}
+.ac3-inline-image.ac3-cube-side-prev::after{background:linear-gradient(90deg,rgba(255,255,255,.08),rgba(0,0,0,.14) 56%,rgba(0,0,0,.38));box-shadow:inset 0 0 0 2px rgba(0,0,0,.30),inset 34px 0 42px rgba(0,0,0,.34)}
+.ac3-section-first-guide,.ac3-section-checklist{margin:40px 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.ac3-section-first-guide .ac3-section-head,.ac3-section-checklist .ac3-section-head{margin-bottom:26px}
+.ac3-section-first-guide .ac3-section-title,.ac3-section-checklist .ac3-section-title{padding-left:13px}
+.ac3-section-first-guide .ac3-section-title::before,.ac3-section-checklist .ac3-section-title::before{content:"";position:absolute;left:0;top:.2em;width:2px;height:1em;border-radius:999px;background:linear-gradient(180deg,rgba(232,75,181,.68),rgba(92,200,246,.58))}
+.ac3-guide-timeline{display:flex;width:min(880px,100%);flex-direction:column;gap:0;margin:22px auto 0;padding:14px 42px 24px;border-top:0;perspective:1200px}
+.ac3-guide-item{--guide-accent:#36c8ff;position:relative;z-index:1;width:min(760px,calc(100% - 84px));min-width:0;min-height:136px;padding:25px 34px 28px;border:1px solid rgba(255,255,255,.09);border-radius:30px;background:radial-gradient(circle at 18% 0,rgba(92,200,246,.12),transparent 34%),linear-gradient(145deg,rgba(24,27,52,.92),rgba(8,9,21,.98));box-shadow:0 24px 44px rgba(0,0,0,.34),0 8px 0 rgba(3,4,12,.62),inset 0 1px 0 rgba(255,255,255,.10);overflow:hidden;cursor:pointer;outline:0;transform:perspective(900px) rotateX(5deg) rotateY(-5deg) translateY(0) scale(.985);transform-origin:center top;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.ac3-guide-item+.ac3-guide-item{margin-top:-8px}
+.ac3-guide-item:nth-child(1){z-index:4}
+.ac3-guide-item:nth-child(2){--guide-accent:#ff43c7;z-index:3;margin-left:42px;background:radial-gradient(circle at 18% 0,rgba(232,75,181,.13),transparent 34%),linear-gradient(145deg,rgba(24,27,52,.92),rgba(8,9,21,.98));transform:perspective(900px) rotateX(5deg) rotateY(-2deg) translateY(0) scale(.985)}
+.ac3-guide-item:nth-child(3){--guide-accent:#9b65ff;z-index:2;margin-left:84px;background:radial-gradient(circle at 18% 0,rgba(145,76,255,.13),transparent 34%),linear-gradient(145deg,rgba(24,27,52,.92),rgba(8,9,21,.98));transform:perspective(900px) rotateX(5deg) rotateY(1deg) translateY(0) scale(.985)}
+.ac3-guide-item:nth-child(4){--guide-accent:#9fdaf7;z-index:1;margin-left:126px;transform:perspective(900px) rotateX(5deg) rotateY(4deg) translateY(0) scale(.985)}
+.ac3-guide-item::before{content:"";position:absolute;left:32px;right:32px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--guide-accent),transparent);opacity:.75}
+.ac3-guide-item::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.10) 48%,transparent 72%);opacity:.18;pointer-events:none}
+.ac3-guide-item:hover,.ac3-guide-item:focus-visible{border-color:rgba(255,255,255,.15);transform:perspective(900px) rotateX(1deg) rotateY(0) translateY(-8px) scale(1);box-shadow:0 30px 52px rgba(0,0,0,.40),0 10px 0 rgba(3,4,12,.58),0 0 22px rgba(92,200,246,.08),inset 0 1px 0 rgba(255,255,255,.13)}
+.ac3-guide-item:focus-visible{box-shadow:0 30px 52px rgba(0,0,0,.40),0 10px 0 rgba(3,4,12,.58),0 0 0 3px rgba(92,200,246,.24),inset 0 1px 0 rgba(255,255,255,.13)}
+.ac3-guide-item.is-active,.ac3-guide-item:nth-child(2).is-active,.ac3-guide-item:nth-child(3).is-active,.ac3-guide-item:nth-child(4).is-active{z-index:20;border-color:rgba(255,255,255,.18);transform:perspective(900px) translateZ(24px) rotateX(0) rotateY(0) translateY(-14px) scale(1.015);box-shadow:0 36px 64px rgba(0,0,0,.46),0 16px 44px rgba(232,75,181,.13),0 0 28px rgba(92,200,246,.10),inset 0 1px 0 rgba(255,255,255,.16)}
+.ac3-guide-title{display:block;margin:0 0 14px;color:var(--guide-accent);font-size:18px;font-weight:760;line-height:1.35;word-break:keep-all}
+.ac3-guide-item p{margin:0;color:#c8d2ea;font-size:16px;line-height:1.7;word-break:keep-all}
+.ac3-check-item{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:18px}
+.ac3-guide-no{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:999px;background:linear-gradient(135deg,#78d0ff,var(--guide-accent));box-shadow:0 0 24px rgba(232,75,181,.28),0 10px 24px rgba(0,0,0,.22);color:#fff;font-size:14px;font-weight:900;line-height:1}
+.ac3-section-route{margin:40px 0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.ac3-section-route .ac3-section-head{margin-bottom:26px}
+.ac3-route-tabs{width:100%;margin:0 auto;padding:6px 0 24px;border:0;border-radius:0;background:transparent;box-shadow:none;perspective:1200px}
+.ac3-route-tablist{position:sticky;top:76px;z-index:20;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:flex-start;gap:8px;width:100%;margin:0 0 5px;padding:4px 0 0 24px;background:transparent}
+.admin-bar .ac3-route-tablist{top:108px}
+.ac3-route-tab{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 17px;border:1px solid rgba(92,200,246,.20);border-radius:17px;background:linear-gradient(145deg,rgba(34,43,73,.94),rgba(18,24,45,.96));box-shadow:0 8px 18px rgba(0,0,0,.20),inset 0 1px 0 rgba(255,255,255,.12);color:#e2efff;font-size:14px;font-weight:760;line-height:1;cursor:pointer;transform:translateY(0);transition:background .18s ease,border-color .18s ease,color .18s ease,transform .2s ease,box-shadow .2s ease}
+.ac3-route-tab:hover{z-index:2;transform:translateY(-2px);border-color:rgba(92,200,246,.36);background:linear-gradient(145deg,rgba(40,50,84,.96),rgba(21,28,52,.98));color:#fff}
+.ac3-route-tab.is-active{z-index:3;border-color:rgba(232,75,181,.42);background:linear-gradient(145deg,rgba(64,36,76,.96),rgba(30,24,52,.98));color:#fff;transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.24),0 0 18px rgba(232,75,181,.15),inset 0 1px 0 rgba(255,255,255,.14)}
+.ac3-route-panel{position:relative;width:100%;min-height:210px;margin:0 auto;padding:38px 38px 32px;border:1px solid rgba(255,255,255,.09);border-radius:30px;background:radial-gradient(circle at 16% 0,rgba(92,200,246,.11),transparent 34%),radial-gradient(circle at 92% 14%,rgba(232,75,181,.08),transparent 38%),linear-gradient(145deg,rgba(24,27,52,.92),rgba(8,9,21,.98));box-shadow:0 28px 52px rgba(0,0,0,.36),0 10px 0 rgba(3,4,12,.58),inset 0 1px 0 rgba(255,255,255,.10);overflow:hidden;transform:perspective(1000px) rotateX(3deg) rotateY(-2deg) scale(.99);transform-origin:center top;transition:transform .24s ease,border-color .2s ease,box-shadow .2s ease}
+.ac3-route-panel::before{content:"";position:absolute;left:34px;right:34px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(92,200,246,.68),rgba(232,75,181,.42),transparent);opacity:.74}
+.ac3-route-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 18%,rgba(255,255,255,.09) 48%,transparent 72%);opacity:.15;pointer-events:none}
+.ac3-route-panel:hover,.ac3-route-panel.is-switching{transform:perspective(1000px) rotateX(1deg) rotateY(0) translateY(-3px) scale(1);border-color:rgba(255,255,255,.13);box-shadow:0 34px 58px rgba(0,0,0,.40),0 12px 0 rgba(3,4,12,.54),0 0 24px rgba(92,200,246,.08),inset 0 1px 0 rgba(255,255,255,.12)}
+.ac3-route-panel[hidden]{display:none}
+.ac3-route-title{position:relative;z-index:1;margin:0 0 12px;color:#fff;font-size:20px;font-weight:900;line-height:1.35;word-break:keep-all}
+.ac3-route-panel p{position:relative;z-index:1;margin:0;color:#c7d2ee;font-size:16px;line-height:1.75;word-break:keep-all}
+.ac3-region-strip{position:relative;z-index:1;margin-top:20px;padding:16px 18px;border:1px solid rgba(255,255,255,.06);border-radius:22px;background:rgba(255,255,255,.035);overflow:hidden}
+.ac3-region-title{position:relative;display:block;margin-bottom:12px;color:rgba(241,245,249,.9);font-size:14px;font-weight:900;line-height:1.3}
+.ac3-region-list{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;scrollbar-width:none}
+.ac3-region-list::-webkit-scrollbar{display:none}
+.ac3-region-chip,.ac3-chip{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-height:30px;padding:0 12px;border-radius:999px;border:1px solid rgba(92,200,246,.18);background:rgba(92,200,246,.075);color:#eff6ff;font-size:12px;font-weight:650;line-height:1;white-space:nowrap}
+.ac3-region-chip:nth-child(n+4){background:transparent}
+.ac3-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ac3-price-card{grid-column:1 / -1}
+.ac3-section-business .ac3-grid-2 .ac3-price-card{background:radial-gradient(circle at 0 0,rgba(232,75,181,.07),transparent 34%),radial-gradient(circle at 100% 0,rgba(92,200,246,.08),transparent 38%),linear-gradient(145deg,rgba(18,20,38,.86),rgba(9,10,22,.96))}
+.ac3-price-table{width:100%;margin-top:26px;border:0;border-collapse:collapse;border-spacing:0;table-layout:fixed;background:transparent}
+.ac3-root .ac3-price-table,.ac3-root .ac3-price-table tbody,.ac3-root .ac3-price-table tr{border:0;background:transparent}
+.ac3-root .ac3-price-table th,.ac3-root .ac3-price-table td{border:0;border-bottom:1px solid rgba(255,255,255,.075);background:transparent}
+.ac3-price-table th,.ac3-price-table td{padding:18px 0;font-size:17px;line-height:1.45;word-break:keep-all}
+.ac3-price-table th{width:30%;color:#b8c3df;font-weight:800;text-align:left}
+.ac3-price-table td{color:#fff;font-weight:850;text-align:left}
+.ac3-price-table .ac3-price-note-cell{width:40%;color:#aeb9d2;font-size:14px;font-weight:600;line-height:1.55}
+.ac3-price-mobile-note{display:none}
+.ac3-price-table tr:last-child th,.ac3-price-table tr:last-child td{border-bottom:0}
+.ac3-promise-quotes{margin-top:16px}
+.ac3-promise-quotes .ac3-card{position:relative;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.06),rgba(255,255,255,.025))}
+.ac3-promise-quotes .ac3-card::before{content:"";position:absolute;right:18px;top:12px;width:34px;height:24px;border-left:3px solid rgba(232,75,181,.13);border-right:3px solid rgba(92,200,246,.11);transform:skewX(-10deg);pointer-events:none}
+.ac3-quote-text{position:relative;color:#fff;font-size:15px;line-height:1.8;font-weight:800}
+.ac3-section-faq .ac3-section-head{width:100%;margin-right:auto;margin-left:auto}
+.ac3-faq-card{width:100%;max-width:100%;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+.ac3-faq-list{display:flex;flex-direction:column;width:100%;margin:10px auto 0;padding-bottom:8px}
+.ac3-faq-item{position:relative;z-index:1;width:100%;max-width:100%;margin:-10px auto 0;border:1px solid rgba(255,255,255,.06);border-radius:18px;background:linear-gradient(145deg,rgba(18,20,38,.78),rgba(10,11,22,.9));box-shadow:0 6px 16px rgba(0,0,0,.16);overflow:hidden;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease}
+.ac3-faq-item:first-child{margin-top:0}
+.ac3-faq-item:hover{z-index:2;border-color:rgba(255,255,255,.1);box-shadow:0 10px 22px rgba(0,0,0,.2)}
+.ac3-faq-item[open]{z-index:4;transform:translateY(-8px);margin-bottom:12px;border-color:rgba(232,75,181,.11);box-shadow:0 14px 28px rgba(0,0,0,.24);background:linear-gradient(145deg,rgba(20,22,42,.86),rgba(11,12,24,.95))}
+.ac3-faq-q{position:relative;display:flex;align-items:center;min-height:76px;padding:18px 52px 18px 20px;color:#fff;font-size:15px;font-weight:800;line-height:1.45;list-style:none;cursor:pointer;word-break:keep-all}
+.ac3-faq-q::-webkit-details-marker{display:none}
+.ac3-faq-q::after{content:"+";position:absolute;top:50%;right:16px;display:grid;place-items:center;width:24px;height:24px;border-radius:999px;transform:translateY(-50%);background:rgba(255,255,255,.05);color:#fff;font-size:18px;font-weight:500;transition:transform .18s ease,background-color .18s ease}
+.ac3-faq-item[open] .ac3-faq-q::after{transform:translateY(-50%) rotate(45deg);background:rgba(232,75,181,.10)}
+.ac3-faq-a{padding:0 20px 18px}
+.ac3-faq-a p{margin:0;color:var(--ac3-muted);font-size:13px;line-height:1.65;word-break:keep-all}
+.ac3-final-card{position:relative;overflow:hidden;padding:24px 0 12px;text-align:center;border:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ac3-final-card::before{content:none}
+.ac3-final-quote{position:relative;width:min(100%,780px);margin:0 auto;padding:22px 34px 18px;color:#fff}
+.ac3-final-quote::before,.ac3-final-quote::after{position:absolute;color:rgba(232,75,181,.34);font-family:Georgia,serif;font-size:64px;font-weight:700;line-height:1;pointer-events:none}
+.ac3-final-quote::before{content:"\201C";left:4px;top:-4px}
+.ac3-final-quote::after{content:"\201D";right:8px;bottom:-12px}
+.ac3-final-quote p{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(16px,2.4vw,21px);font-weight:650;line-height:1.6;word-break:keep-all}
+.ac3-final-inline-cta{display:flex;justify-content:center;margin-top:12px}
+.ac3-inline-cta{display:flex;justify-content:center}
+.ac3-final-divider{width:100%;height:1px;margin:28px 0 22px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent)}
+.ac3-link-card{width:100%;text-align:center}
+.ac3-link-list{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ac3-link-chip{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#e5e7eb;font-size:12px;font-weight:650;line-height:1;overflow:hidden;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.ac3-link-chip:hover{transform:translateY(-1px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.18);color:#fff}
+.ac3-link-chip-parent{background:rgba(92,200,246,.11);border-color:rgba(92,200,246,.22);color:#f4fbff}
+.ac3-empty-text{margin:0;color:var(--ac3-muted);font-size:14px;line-height:1.6}
+.ac3-cta-related{width:100%;margin-top:0;padding-top:0;text-align:center}
+.ac3-cta-related-title{margin-bottom:12px;color:#fff;font-size:14px;font-weight:700;line-height:1.35;text-align:center}
+.ac3-cta-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ac3-cta-main{display:inline-flex;align-items:center;justify-content:center;min-width:220px;min-height:52px;margin:22px auto 0;padding:0 28px;border-radius:999px;background:linear-gradient(135deg,#e84bb5,#c23a97);box-shadow:0 0 18px rgba(232,75,181,.24),0 12px 30px rgba(0,0,0,.26);color:#fff;font-size:16px;font-weight:850;line-height:1;animation:ac3CtaPulse 2.1s ease-in-out infinite;transition:transform .1s ease,filter .18s ease}
+.ac3-cta-main:hover{filter:brightness(1.06);color:#fff}
+.ac3-cta-main:active{transform:scale(.96)}
+.ac3-cta-main-disabled{background:rgba(255,255,255,.08);box-shadow:none;color:rgba(255,255,255,.72);animation:none}
+.ac3-floating-cta{position:fixed;right:22px;bottom:22px;z-index:99980;display:flex;flex-direction:column;gap:8px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;transition:opacity .2s ease,transform .2s ease,visibility .2s ease}
+.ac3-floating-cta.is-hidden{opacity:0;visibility:hidden;transform:translateY(18px)}
+.ac3-floating-link{display:flex;align-items:center;justify-content:center;min-width:142px;min-height:46px;padding:0 18px;border-radius:999px;font-size:14px;font-weight:840;line-height:1;color:#fff;box-shadow:0 12px 28px rgba(0,0,0,.38);transition:transform .1s ease,filter .18s ease}
+.ac3-floating-link:active{transform:scale(.96)}
+.ac3-floating-link-sub{background:rgba(30,32,48,.92);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.86)}
+.ac3-floating-link-main{background:linear-gradient(135deg,#d95a9c,#8f2d75);border:1px solid rgba(255,255,255,.12);box-shadow:0 0 16px rgba(217,90,156,.20),0 12px 28px rgba(0,0,0,.42);animation:ac3CallGlow 1.9s ease-in-out infinite}
+.ac3-floating-link-main:hover{filter:brightness(1.06);color:#fff}
+
+@keyframes ac3TopbarSweep{0%{transform:translateX(0);opacity:.14}18%{opacity:.56}50%{transform:translateX(250%);opacity:.68}82%{opacity:.34}100%{transform:translateX(420%);opacity:.08}}
+@keyframes ac3CtaPulse{0%,100%{filter:brightness(1);box-shadow:0 0 18px rgba(232,75,181,.24),0 12px 30px rgba(0,0,0,.26)}50%{filter:brightness(1.08);box-shadow:0 0 28px rgba(232,75,181,.40),0 16px 36px rgba(0,0,0,.30)}}
+@keyframes ac3GlassFloat{0%,100%{transform:translateY(0);box-shadow:0 10px 30px rgba(0,0,0,.5);border-color:rgba(255,255,255,.08)}50%{transform:translateY(-3px);box-shadow:0 14px 36px rgba(0,0,0,.56);border-color:rgba(255,255,255,.14)}}
+@keyframes ac3GlassShine{0%,15%{transform:translateX(-62%) rotate(10deg);opacity:0}28%{opacity:.55}45%,100%{transform:translateX(62%) rotate(10deg);opacity:0}}
+@keyframes ac3CallGlow{0%,100%{filter:brightness(1);box-shadow:0 0 16px rgba(232,75,181,.22)}50%{filter:brightness(1.08);box-shadow:0 0 22px rgba(232,75,181,.34)}}
+
+@media (min-width:768px){
+  .ac3-grid-2{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:767px){
+  .ac3-root-has-cta{padding-bottom:78px}
+  .ac3-wrap{padding-top:70px}
+  .ac3-container{width:min(100% - 32px,1000px)}
+  .ac3-topbar{top:0;left:0;right:0}
+  .admin-bar .ac3-topbar{top:46px}
+  .ac3-topbar-inner{align-items:flex-start;justify-content:center;flex-direction:column;gap:7px;height:70px;padding:8px 14px}
+  .ac3-brand{gap:8px;height:auto}
+  .ac3-brand-badge{width:28px;height:28px;border-radius:9px;font-size:16px}
+  .ac3-brand-title{font-size:13px}
+  .ac3-nav{gap:12px;height:auto;padding-bottom:0}
+  .ac3-nav-link{font-size:12px}
+  .ac3-hero{min-height:520px;padding:92px 0 112px}
+  .ac3-hero-media{min-height:350px;padding:0}
+  .ac3-generated-hero:not(.ac3-hero){padding:76px 0 84px}
+  .ac3-section{padding:28px 0}
+  .ac3-section-aux{padding:26px 18px 30px;border-radius:22px}
+  .ac3-card{padding:18px;border-radius:16px}
+  .ac3-common-card{display:block;padding:26px 20px 30px;border-radius:22px}
+  .ac3-common-card::before,.ac3-common-card::after{display:none}
+  .ac3-common-head{margin-bottom:24px;transform:none}
+  .ac3-common-head::after{content:"";display:block;width:min(180px,56%);height:1px;margin:24px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+  .ac3-common-badge{margin-bottom:14px}
+  .ac3-common-grid{display:grid;grid-template-columns:1fr;gap:20px}
+  .ac3-common-count-2 .ac3-common-head{width:auto}
+  .ac3-common-count-1 .ac3-common-block:first-child,.ac3-common-count-3 .ac3-common-block:first-child{padding-top:0}
+  .ac3-common-block::before{display:none}
+  .ac3-common-block:not(:last-child)::after{content:"";display:block;width:min(180px,56%);height:1px;margin:24px auto 0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent)}
+  .ac3-common-section-title{font-size:19px}
+  .ac3-region-list{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;padding-right:32px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 30px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 30px),transparent)}
+  .ac3-guide-timeline{width:100%;margin-top:18px;padding:0 0 16px}
+  .ac3-guide-item{width:100%;min-height:auto;margin-left:0;padding:20px 22px 22px;border-radius:26px;transform:perspective(820px) rotateX(4deg) translateY(0) scale(.985)}
+  .ac3-guide-item:nth-child(2),.ac3-guide-item:nth-child(3),.ac3-guide-item:nth-child(4){margin-left:0;transform:perspective(820px) rotateX(4deg) translateY(0) scale(.985)}
+  .ac3-guide-item+.ac3-guide-item{margin-top:-8px}
+  .ac3-guide-item.is-active,.ac3-guide-item:nth-child(2).is-active,.ac3-guide-item:nth-child(3).is-active,.ac3-guide-item:nth-child(4).is-active{transform:perspective(820px) translateZ(18px) rotateX(0) translateY(-10px) scale(1.01)}
+  .ac3-route-tabs{width:100%;padding:4px 0 18px}
+  .ac3-route-tablist{top:78px;justify-content:flex-start;flex-wrap:nowrap;width:100%;margin:0 0 5px;padding:4px 0 0 8px;gap:6px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+  .ac3-route-tablist::-webkit-scrollbar{display:none}
+  .admin-bar .ac3-route-tablist{top:124px}
+  .ac3-route-panel{width:100%;min-height:auto;padding:24px 22px 22px;border-radius:26px;transform:perspective(860px) rotateX(3deg) rotateY(-1deg) translateY(0) scale(.99)}
+  .ac3-route-panel:hover,.ac3-route-panel.is-switching{transform:perspective(860px) rotateX(1deg) translateY(-2px) scale(1)}
+  .ac3-business-card .ac3-list li{font-size:15px}
+  .ac3-section-business .ac3-grid-2 .ac3-card{min-height:auto;padding:20px}
+  .ac3-price-table{margin-top:20px}
+  .ac3-price-table th,.ac3-price-table td{padding:14px 0;font-size:15px}
+  .ac3-price-table th{width:42%}
+  .ac3-price-table .ac3-price-note-cell{display:none}
+  .ac3-price-table td{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ac3-price-value{min-width:0}
+  .ac3-price-mobile-note{position:relative;z-index:4;display:block;margin:0}
+  .ac3-price-mobile-note summary{display:inline-grid;place-items:center;width:24px;height:24px;border:1px solid rgba(232,75,181,.24);border-radius:999px;background:rgba(232,75,181,.09);color:#f4a2dc;font-size:12px;font-weight:850;line-height:1;list-style:none;cursor:pointer}
+  .ac3-price-mobile-note summary::-webkit-details-marker{display:none}
+  .ac3-price-mobile-note[open]{z-index:8}
+  .ac3-price-mobile-note p{position:absolute;right:0;top:calc(100% + 8px);width:min(220px,calc(100vw - 72px));margin:0;padding:10px 12px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(24,25,41,.98);box-shadow:0 12px 26px rgba(0,0,0,.30);color:#b8c3df;font-size:13px;font-weight:550;line-height:1.55}
+  .ac3-floating-cta{left:0;right:0;bottom:0;display:grid;grid-template-columns:3fr 7fr;gap:10px;padding:9px 14px;background:rgba(10,11,22,.92);border-top:1px solid rgba(255,255,255,.10);box-shadow:0 -10px 36px rgba(0,0,0,.46);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px)}
+  .ac3-floating-cta.is-hidden{transform:translateY(110%)}
+  .ac3-floating-link{min-width:0;min-height:46px;padding:0 14px;border-radius:14px;font-size:14px}
+}
+@media (max-width:480px){
+  .ac3-container{width:min(100% - 24px,1000px)}
+  .ac3-wrap{padding-top:70px}
+  .ac3-topbar{top:0}
+  .admin-bar .ac3-topbar{top:46px}
+  .ac3-hero-content{transform:translateY(-10px)}
+  .ac3-hero-title{font-size:30px;line-height:1.22}
+  .ac3-hero-title .ac3-title-line{display:block}
+  .ac3-hero-desc{font-size:15px}
+  .ac3-hero-points{grid-template-columns:1fr}
+  .ac3-section{padding:24px 0}
+  .ac3-section-title{font-size:24px}
+  .ac3-section-desc{font-size:14px}
+  .ac3-card{padding:16px}
+  .ac3-section-business .ac3-grid-2 .ac3-card{padding:18px}
+  .ac3-hero-media{min-height:380px;padding:0;border-radius:0}
+  .ac3-hero::before{background-position:center top}
+  .ac3-guide-timeline{padding-top:0}
+  .ac3-guide-title{font-size:18px}
+  .ac3-route-title{font-size:18px}
+  .ac3-route-tab{flex:0 0 auto;min-height:38px;padding:0 12px;border-radius:15px;font-size:13px}
+  .ac3-guide-no{width:42px;height:42px;font-size:12px}
+  .ac3-faq-list{width:100%}
+  .ac3-faq-card{padding:0}
+  .ac3-faq-q{min-height:66px;padding:16px 48px 16px 18px;font-size:14px}
+  .ac3-faq-a{padding:0 18px 16px}
+  .ac3-final-card{padding:22px 0 8px}
+  .ac3-final-quote{padding:20px 18px 16px}
+  .ac3-final-card .ac3-link-card{width:100%;margin-left:0;margin-right:0}
+  .ac3-link-list,.ac3-cta-links{flex-wrap:nowrap;gap:5px}
+  .ac3-link-chip{flex:0 1 auto;min-width:clamp(42px,13vw,54px);min-height:36px;padding:0 clamp(7px,2.4vw,10px);font-size:clamp(10.5px,3vw,12px);white-space:nowrap}
+  .ac3-cta-main{width:100%;min-width:0}
+  .ac3-floating-cta{grid-template-columns:1fr 1.6fr}
+}
+</style>
+</head>
+<body class="ac3-page">
+<div class="ac3-root ac3-root-has-cta ac3-generated-root">
+  <div class="ac3-wrap">
+    <header class="ac3-topbar">
+      <div class="ac3-container ac3-topbar-inner">
+        <div class="ac3-brand">
+          <div class="ac3-brand-badge" aria-hidden="true">👑</div>
+          <div class="ac3-brand-text">
+            <div class="ac3-brand-title">전체 섹션 디자인 미리보기</div>
+          </div>
+        </div>
+        <nav class="ac3-nav" aria-label="AC3 섹션 이동">
+          <a class="ac3-nav-link" href="#ac3-business">시스템</a>
+          <a class="ac3-nav-link" href="#ac3-price">가격 안내</a>
+          <a class="ac3-nav-link" href="#ac3-faq">FAQ</a>
+          <a class="ac3-nav-link" href="#ac3-cta">문의/관련 지역</a>
+        </nav>
+      </div>
+    </header>
+  <main class="ac3-container">
+<section class="ac3-hero ac3-generated-hero" style="--ac3-hero-bg:url('https://allchoice.co.kr/wp-content/uploads/2026/05/premium-lounge-bg-07.webp')">
+  <div class="ac3-hero-media">
+    <div class="ac3-hero-content">
+      <div class="ac3-hero-badges">
+        <span class="ac3-eyebrow">단체 환영</span>
+        <span class="ac3-eyebrow">TC 사전 확인</span>
+        <span class="ac3-eyebrow">실장 직접 케어</span>
+      </div>
+      <h1 class="ac3-hero-title"><span class="ac3-title-line">전주호빠</span> <span class="ac3-title-line"><span class="ac3-accent">전주 프라이빗 방문 전</span> 확인사항</span></h1>
+      <p class="ac3-hero-desc">처음 방문하셔도 헷갈리지 않도록 전주 프라이빗의 위치, 입장 흐름, 이용 조건을 미리 정리해 드립니다. 출발 전 현재 룸 상황을 확인하고 움직이시면 더 편하게 이용하실 수 있습니다.</p>
+    </div>
+  </div>
+  <div class="ac3-hero-points">
+    <div class="ac3-point-card"><strong class="ac3-point-title"><span class="ac3-icon-label"><span class="ac3-ui-icon" dir="ltr" aria-hidden="true">👍</span><span class="ac3-icon-text">자유로운 무한 초이스</span></span></strong><span class="ac3-point-text">스타일별·성향별 무한 초이스 가능</span></div>
+    <div class="ac3-point-card"><strong class="ac3-point-title"><span class="ac3-icon-label"><span class="ac3-ui-icon" dir="ltr" aria-hidden="true">⚖️</span><span class="ac3-icon-text">부담 없는 맞춤 견적</span></span></strong><span class="ac3-point-text">정확하고 투명한 결제 방식</span></div>
+    <div class="ac3-point-card"><strong class="ac3-point-title"><span class="ac3-icon-label"><span class="ac3-ui-icon" dir="ltr" aria-hidden="true">💨</span><span class="ac3-icon-text">신속한 픽업 서비스</span></span></strong><span class="ac3-point-text">지정 지역 내 무료 픽업 서비스 제공</span></div>
+  </div>
+</section>
+<section id="ac3-business" class="ac3-section ac3-generated-section ac3-generated-section-business ac3-section-business">
+<div class="ac3-section-head"><h2 class="ac3-section-title">시스템</h2></div>
+<div class="ac3-grid-2 ac3-business-grid">
+  <article class="ac3-card ac3-business-card">
+    <h3 class="ac3-card-title"><span class="ac3-card-icon" aria-hidden="true">🕘</span> 운영 정보</h3>
+    <ul class="ac3-list"><li>운영시간: 21:00 ~ 07:00</li><li>24시 친절상담 가능</li><li>주소: 전북 전주시 완산구 중심상권</li></ul>
+  </article>
+  <article class="ac3-card ac3-business-card">
+    <h3 class="ac3-card-title"><span class="ac3-card-icon" aria-hidden="true">💎</span> 기본 서비스</h3>
+    <ul class="ac3-list"><li>룸티 및 기타 추가비용 없음</li><li>맥주 및 음료 서비스</li><li>계절과일 및 안주 서비스</li><li>출발 전 주대와 TC 기준을 다시 확인합니다.</li></ul>
+  </article>
+<article id="ac3-price" class="ac3-card ac3-business-card ac3-price-card">
+  <h3 class="ac3-card-title"><span class="ac3-card-icon" aria-hidden="true">💰</span> 가격안내</h3>
+  <table class="ac3-price-table"><tbody>
+    <tr><th scope="row">기본 주대</th><td><span class="ac3-price-value">10만원 대</span><details class="ac3-price-mobile-note"><summary aria-label="기본 주대 추가 안내">i</summary><p>방문 전 현재 조건 기준으로 주대를 다시 맞춰드립니다.</p></details></td><td class="ac3-price-note-cell">방문 전 현재 조건 기준으로 주대를 다시 맞춰드립니다.</td></tr>
+    <tr><th scope="row">TC</th><td><span class="ac3-price-value">3</span><details class="ac3-price-mobile-note"><summary aria-label="TC 추가 안내">i</summary><p>TC는 인원수와 이용 흐름을 확인한 뒤 안내합니다.</p></details></td><td class="ac3-price-note-cell">TC는 인원수와 이용 흐름을 확인한 뒤 안내합니다.</td></tr>
+    <tr><th scope="row">진행 기준</th><td><span class="ac3-price-value">방문 기준</span><details class="ac3-price-mobile-note"><summary aria-label="진행 기준 추가 안내">i</summary><p>전주한옥마을 또는 익산 동선까지 보고 방문 흐름을 잡습니다.</p></details></td><td class="ac3-price-note-cell">전주한옥마을 또는 익산 동선까지 보고 방문 흐름을 잡습니다.</td></tr>
+    <tr><th scope="row">추가 확인</th><td><span class="ac3-price-value">상담 기준</span><details class="ac3-price-mobile-note"><summary aria-label="추가 확인 추가 안내">i</summary><p>인원, 시간, 동선에 따라 최종 조건을 안내합니다.</p></details></td><td class="ac3-price-note-cell">인원, 시간, 동선에 따라 최종 조건을 안내합니다.</td></tr>
+  </tbody></table>
+</article>
+</div>
+<div class="ac3-image-carousel" data-ac3-carousel aria-label="전주 호빠 서비스 지역 안내 이미지"><div class="ac3-carousel-track"><figure class="ac3-inline-image ac3-carousel-slide"><img src="https://allchoice.co.kr/wp-content/uploads/2026/05/premium-lounge-bg-01.webp" alt="전주 호빠 서비스 지역 안내 이미지 1" loading="lazy"><span class="ac3-carousel-controls"><button class="ac3-carousel-arrow ac3-carousel-arrow-prev" type="button" data-ac3-carousel-prev aria-label="이전 이미지">‹</button><button class="ac3-carousel-arrow ac3-carousel-arrow-next" type="button" data-ac3-carousel-next aria-label="다음 이미지">›</button></span></figure><figure class="ac3-inline-image ac3-carousel-slide"><img src="https://allchoice.co.kr/wp-content/uploads/2026/05/premium-lounge-bg-02.webp" alt="전주 호빠 서비스 지역 안내 이미지 2" loading="lazy"><span class="ac3-carousel-controls"><button class="ac3-carousel-arrow ac3-carousel-arrow-prev" type="button" data-ac3-carousel-prev aria-label="이전 이미지">‹</button><button class="ac3-carousel-arrow ac3-carousel-arrow-next" type="button" data-ac3-carousel-next aria-label="다음 이미지">›</button></span></figure><figure class="ac3-inline-image ac3-carousel-slide"><img src="https://allchoice.co.kr/wp-content/uploads/2026/05/premium-lounge-bg-03.webp" alt="전주 호빠 서비스 지역 안내 이미지 3" loading="lazy"><span class="ac3-carousel-controls"><button class="ac3-carousel-arrow ac3-carousel-arrow-prev" type="button" data-ac3-carousel-prev aria-label="이전 이미지">‹</button><button class="ac3-carousel-arrow ac3-carousel-arrow-next" type="button" data-ac3-carousel-next aria-label="다음 이미지">›</button></span></figure></div></div>
+</section>
+<section id="ac3-first_visit" class="ac3-section ac3-generated-section ac3-generated-section-first_visit ac3-section-first-guide">
+<div class="ac3-section-head"><h2 class="ac3-section-title">처음방문 가이드</h2></div>
+<div class="ac3-guide-timeline"><article class="ac3-guide-item" role="button" tabindex="0"><strong class="ac3-guide-title">STEP 1. 문의</strong><p>방문 전 연락 주시는 분들께 당일 에이스 출근부를 브리핑해 드립니다.</p></article>
+<article class="ac3-guide-item" role="button" tabindex="0"><strong class="ac3-guide-title">STEP 2. 기준 안내</strong><p>원하시는 외모, 체형, 성격 등 취향을 미리 말씀해 주시면 맞춤 세팅해 드립니다.</p></article>
+<article class="ac3-guide-item" role="button" tabindex="0"><strong class="ac3-guide-title">STEP 3. 방문 · 픽업</strong><p>피크타임 웨이팅이 발생할 수 있으니, 출발 전 대기 여부를 꼭 확인하세요.</p></article></div>
+</section>
+<section id="ac3-checklist" class="ac3-section ac3-generated-section ac3-generated-section-checklist ac3-section-checklist">
+<div class="ac3-section-head"><h2 class="ac3-section-title">방문 전 체크리스트</h2></div>
+<div class="ac3-guide-timeline ac3-check-deck"><article class="ac3-guide-item ac3-check-item" role="button" tabindex="0"><span class="ac3-guide-no">01</span><p>고객님의 예산과 취향을 먼저 정확히 파악합니다.</p></article>
+<article class="ac3-guide-item ac3-check-item" role="button" tabindex="0"><span class="ac3-guide-no">02</span><p>투명한 주대와 TC를 사전에 확정 짓고 시작합니다.</p></article>
+<article class="ac3-guide-item ac3-check-item" role="button" tabindex="0"><span class="ac3-guide-no">03</span><p>눈치 보지 않는 편안한 분위기 속에서 무한 초이스를 진행합니다.</p></article>
+<article class="ac3-guide-item ac3-check-item" role="button" tabindex="0"><span class="ac3-guide-no">04</span><p>사건 사고 없는 깔끔한 마무리까지 담당 실장이 책임집니다.</p></article></div>
+</section>
+<section id="ac3-route" class="ac3-section ac3-generated-section ac3-generated-section-route ac3-section-route">
+<div class="ac3-section-head"><h2 class="ac3-section-title">인근지역 비교 동선</h2></div>
+<div class="ac3-route-tabs" data-ac3-tabs>
+  <div class="ac3-route-tablist" role="tablist">
+<button class="ac3-route-tab is-active" type="button" role="tab" aria-selected="true" data-ac3-tab="route-1">전주</button>
+<button class="ac3-route-tab" type="button" role="tab" aria-selected="false" data-ac3-tab="route-2">익산</button>
+<button class="ac3-route-tab" type="button" role="tab" aria-selected="false" data-ac3-tab="route-3">군산</button>
+<button class="ac3-route-tab" type="button" role="tab" aria-selected="false" data-ac3-tab="route-4">완주</button>
+  </div>
+  <div class="ac3-route-panels">
+<article class="ac3-route-panel" data-ac3-panel="route-1"><h3 class="ac3-route-title">전주 기준 동선</h3><p>전주 프라이빗 이용 전 계신 곳의 위치와 방문 희망 시간을 먼저 알려주세요. 룸 대기 여부와 이동 동선을 확인해 기다림 없이 입장하실 수 있도록 안내합니다.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 비교할 지역</span><div class="ac3-region-list"><span class="ac3-region-chip">익산</span><span class="ac3-region-chip">군산</span><span class="ac3-region-chip">완주</span></div></div></article>
+<article class="ac3-route-panel" data-ac3-panel="route-2" hidden><h3 class="ac3-route-title">익산 기준 동선</h3><p>처음 방문하셔도 어렵지 않도록 전주 프라이빗의 위치, 입장 흐름, 이용 조건을 한 번에 정리해 드립니다. 오늘 출근 라인업과 룸 상황을 확인한 뒤 가장 편한 시간대로 맞춰 안내합니다.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 비교할 지역</span><div class="ac3-region-list"><span class="ac3-region-chip">전주</span><span class="ac3-region-chip">군산</span><span class="ac3-region-chip">완주</span></div></div></article>
+<article class="ac3-route-panel" data-ac3-panel="route-3" hidden><h3 class="ac3-route-title">군산 기준 동선</h3><p>전주 프라이빗 방문을 준비 중이라면 당일 룸 컨디션과 출근 라인업을 먼저 확인하세요. 희망하시는 분위기와 예산을 기준으로 오늘 이용 조건을 투명하게 브리핑해 드립니다.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 비교할 지역</span><div class="ac3-region-list"><span class="ac3-region-chip">전주</span><span class="ac3-region-chip">익산</span><span class="ac3-region-chip">완주</span></div></div></article>
+<article class="ac3-route-panel" data-ac3-panel="route-4" hidden><h3 class="ac3-route-title">완주 기준 동선</h3><p>전주 프라이빗은 시간대에 따라 룸 상황과 초이스 대기가 달라질 수 있습니다. 출발 전 문의하시면 현재 예약 가능 여부와 주대 10만원 대, TC 3 기준 조건을 빠르게 확인해 드립니다.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 비교할 지역</span><div class="ac3-region-list"><span class="ac3-region-chip">전주</span><span class="ac3-region-chip">익산</span><span class="ac3-region-chip">군산</span></div></div></article>
+  </div>
+</div>
+</section>
+<section id="ac3-usecase" class="ac3-section ac3-generated-section ac3-generated-section-usecase ac3-section-route">
+<div class="ac3-section-head"><h2 class="ac3-section-title">상황별 이용 안내</h2></div>
+<div class="ac3-route-tabs" data-ac3-tabs>
+  <div class="ac3-route-tablist" role="tablist">
+<button class="ac3-route-tab is-active" type="button" role="tab" aria-selected="true" data-ac3-tab="usecase-1">혼술</button>
+<button class="ac3-route-tab" type="button" role="tab" aria-selected="false" data-ac3-tab="usecase-2">단체 모임</button>
+<button class="ac3-route-tab" type="button" role="tab" aria-selected="false" data-ac3-tab="usecase-3">생일파티</button>
+<button class="ac3-route-tab" type="button" role="tab" aria-selected="false" data-ac3-tab="usecase-4">1차 후 이동</button>
+  </div>
+  <div class="ac3-route-panels">
+<article class="ac3-route-panel" data-ac3-panel="usecase-1"><h3 class="ac3-route-title">혼술 이용 안내</h3><p>전주호빠 중에서도 재방문율 최상위권을 유지하는 전주 프라이빗의 리얼한 이용 조건을 확인하세요. 처음 방문하셔도 단골처럼 모십니다. 룸 세팅부터 마무리까지, 오늘 밤 가장 확실한 대우를 원하신다면 주저 말고 문의해 주세요.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 확인할 상황</span><div class="ac3-region-list"><span class="ac3-region-chip">단체 모임</span><span class="ac3-region-chip">생일파티</span><span class="ac3-region-chip">1차 후 이동</span></div></div></article>
+<article class="ac3-route-panel" data-ac3-panel="usecase-2" hidden><h3 class="ac3-route-title">단체 모임 이용 안내</h3><p>전주 프라이빗은 시간대에 따라 룸 대기와 초이스 흐름이 달라질 수 있습니다. 방문 희망 시간을 알려주시면 당일 이용 가능 여부와 대기 상황을 빠르게 확인해 드립니다.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 확인할 상황</span><div class="ac3-region-list"><span class="ac3-region-chip">혼술</span><span class="ac3-region-chip">생일파티</span><span class="ac3-region-chip">1차 후 이동</span></div></div></article>
+<article class="ac3-route-panel" data-ac3-panel="usecase-3" hidden><h3 class="ac3-route-title">생일파티 이용 안내</h3><p>전주 프라이빗 방문 전, 계신 곳의 위치와 인원수를 먼저 말씀해 주세요. 최고급 픽업 서비스부터 룸 입장, 초이스까지 대기 없이 논스톱으로 진행됩니다. 1분 1초가 아쉬운 고객님의 시간을 완벽하게 세팅해 드립니다.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 확인할 상황</span><div class="ac3-region-list"><span class="ac3-region-chip">혼술</span><span class="ac3-region-chip">단체 모임</span><span class="ac3-region-chip">1차 후 이동</span></div></div></article>
+<article class="ac3-route-panel" data-ac3-panel="usecase-4" hidden><h3 class="ac3-route-title">1차 후 이동 이용 안내</h3><p>처음 방문하셔도 헷갈리지 않도록 전주 프라이빗의 위치, 입장 흐름, 이용 조건을 미리 정리해 드립니다. 출발 전 현재 룸 상황을 확인하고 움직이시면 더 편하게 이용하실 수 있습니다.</p><div class="ac3-region-strip"><span class="ac3-region-title">함께 확인할 상황</span><div class="ac3-region-list"><span class="ac3-region-chip">혼술</span><span class="ac3-region-chip">단체 모임</span><span class="ac3-region-chip">생일파티</span></div></div></article>
+  </div>
+</div>
+</section>
+<section id="ac3-shop_profile" class="ac3-section ac3-generated-section ac3-generated-section-shop_profile">
+<div class="ac3-card ac3-common-card ac3-common-count-0"><div class="ac3-common-head">
+<span class="ac3-common-badge">POINT</span>
+<h2 class="ac3-common-section-title">업소명 집중 소개</h2>
+<p class="ac3-common-desc">이곳에는 섹션 전체를 한 줄로 정리하는 예시 설명문이 들어갑니다.</p>
+<p class="ac3-common-summary">전주에서 가장 핫한 시간대에도 전주 프라이빗의 초이스는 멈추지 않습니다. 무한 초이스를 기본으로 고객님의 취향에 딱 맞는 매칭을 진행합니다. 투명한 가격과 최상의 서비스 케어를 직접 경험해 보세요.</p>
+</div><div class="ac3-common-grid"></div></div>
+</section>
+<section id="ac3-lineup" class="ac3-section ac3-generated-section ac3-generated-section-lineup">
+<div class="ac3-card ac3-common-card ac3-common-count-2"><div class="ac3-common-head">
+<span class="ac3-common-badge">POINT</span>
+<h2 class="ac3-common-section-title">초이스와 라인업 안내</h2>
+<p class="ac3-common-desc">이곳에는 섹션 전체를 한 줄로 정리하는 예시 설명문이 들어갑니다.</p>
+</div><div class="ac3-common-grid"><div class="ac3-common-block"><h3 class="ac3-common-title">초이스 기준</h3><p>전주 프라이빗 방문 전 오늘 출근 라인업과 룸 대기 여부를 먼저 확인하세요. 희망 시간과 인원수를 알려주시면 현재 이용 가능한 조건을 빠르게 안내합니다.</p></div>
+<div class="ac3-common-block"><h3 class="ac3-common-title">라인업 확인</h3><p>룸티 및 기타 추가비용 없음 조건도 함께 확인하면서 원하는 분위기와 예산대를 맞춥니다.</p></div></div></div>
+</section>
+<section id="ac3-no_bad_price" class="ac3-section ac3-generated-section ac3-generated-section-no_bad_price">
+<div class="ac3-card ac3-common-card ac3-common-count-0"><div class="ac3-common-head">
+<span class="ac3-common-badge">POINT</span>
+<h2 class="ac3-common-section-title">내상방지와 정찰제</h2>
+<p class="ac3-common-desc">이곳에는 섹션 전체를 한 줄로 정리하는 예시 설명문이 들어갑니다.</p>
+<p class="ac3-common-summary">현장에서 갑자기 말이 바뀌는 일이 절대 없습니다.</p>
+</div><div class="ac3-common-grid"></div></div>
+</section>
+<section id="ac3-care_pickup" class="ac3-section ac3-generated-section ac3-generated-section-care_pickup">
+<div class="ac3-card ac3-common-card ac3-common-count-2 ac3-common-card-featured"><div class="ac3-common-head">
+<span class="ac3-common-badge">POINT</span>
+<h2 class="ac3-common-section-title">케어와 픽업</h2>
+<p class="ac3-common-desc">이곳에는 섹션 전체를 한 줄로 정리하는 예시 설명문이 들어갑니다.</p>
+</div><div class="ac3-common-grid"><div class="ac3-common-block"><h3 class="ac3-common-title">픽업 안내</h3><p>전주 프라이빗 방문을 준비 중이라면 당일 룸 컨디션과 출근 라인업을 먼저 확인하세요. 희망하시는 분위기와 예산을 기준으로 오늘 이용 조건을 투명하게 브리핑해 드립니다.</p></div>
+<div class="ac3-common-block"><h3 class="ac3-common-title">동선 케어</h3><p>출발 전 인원, 시간대, 픽업 가능 여부를 다시 맞춰 혼선을 줄입니다.</p></div></div></div>
+</section>
+<section id="ac3-dispatch_speed" class="ac3-section ac3-generated-section ac3-generated-section-dispatch_speed">
+<div class="ac3-card ac3-common-card ac3-common-count-3"><div class="ac3-common-head">
+<span class="ac3-common-badge">POINT</span>
+<h2 class="ac3-common-section-title">신속이동과 이동지역</h2>
+<p class="ac3-common-desc">이곳에는 섹션 전체를 한 줄로 정리하는 예시 설명문이 들어갑니다.</p>
+</div><div class="ac3-common-grid"><div class="ac3-common-block"><h3 class="ac3-common-title">도착 안내</h3><p>전주 출장 문의는 현재 위치와 시작 시간을 기준으로 가능 지역과 예상 도착 흐름을 확인합니다.</p></div>
+<div class="ac3-common-block"><h3 class="ac3-common-title">출발 기준</h3><p>익산 인근 이동도 숙소나 자택 기준으로 먼저 확인합니다.</p></div>
+<div class="ac3-common-block"><h3 class="ac3-common-title">이동 가능 지역</h3><p>전주 출장 문의는 현재 위치와 시작 시간을 기준으로 가능 지역과 예상 도착 흐름을 확인합니다.</p></div></div></div>
+</section>
+<section id="ac3-faq" class="ac3-section ac3-generated-section ac3-generated-section-faq ac3-section-faq">
+<div class="ac3-section-head"><h2 class="ac3-section-title">자주 묻는 질문</h2></div>
+<div class="ac3-card ac3-faq-card"><div class="ac3-faq-list">
+<details class="ac3-faq-item"><summary class="ac3-faq-q">전주 처음 문의도 가능한가요?</summary><div class="ac3-faq-a"><p>인원과 예산을 알려주시면 순서대로 안내합니다.</p></div></details>
+<details class="ac3-faq-item"><summary class="ac3-faq-q">주대와 TC는 방문 전 다시 확인합니다.</summary><div class="ac3-faq-a"><p>방문 전 상담으로 자세히 안내해드립니다.</p></div></details>
+</div></div>
+</section>
+<section id="ac3-cta" class="ac3-section ac3-generated-section ac3-generated-section-cta ac3-section-cta">
+<div class="ac3-card ac3-final-card">
+  <blockquote class="ac3-final-quote">
+    <p>전주호빠를 고르실 때 간판 이름보다 중요한 것은 담당 실장의 &quot;케어 능력&quot;과 &quot;투명한 견적&quot;입니다. 시간대별로 달라지는 에이스 출근 현황과 룸 대기 상황을 실시간으로 확인하시고, 내상 없는 완벽한 밤을 즐겨보세요.</p>
+  </blockquote>
+  <div class="ac3-final-inline-cta">
+    <div class="ac3-inline-cta"><a class="ac3-cta-main" href="#">실시간 예약하기</a></div>
+  </div>
+  <div class="ac3-final-divider"></div>
+  <div class="ac3-link-card"><div class="ac3-link-list"><a class="ac3-link-chip ac3-link-chip-parent" href="#">전북 전체</a><a class="ac3-link-chip" href="#">전주</a><a class="ac3-link-chip" href="#">익산</a><a class="ac3-link-chip" href="#">군산</a><a class="ac3-link-chip" href="#">완주</a></div></div>
+</div>
+<div class="ac3-floating-cta" aria-label="고정 문의 버튼"><a class="ac3-floating-link ac3-floating-link-sub" href="#">💬 문자하기</a><a class="ac3-floating-link ac3-floating-link-main" href="#">📞 전화연결</a></div>
+</section>
+  </main>
+  </div>
+</div>
+<script>
+document.addEventListener('click', function(event) {
+  var tab = event.target.closest('[data-ac3-tab]');
+  if (!tab) return;
+  var root = tab.closest('[data-ac3-tabs]');
+  if (!root) return;
+  var key = tab.getAttribute('data-ac3-tab');
+  root.querySelectorAll('[data-ac3-tab]').forEach(function(item) {
+    var active = item === tab;
+    item.classList.toggle('is-active', active);
+    item.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+  var activePanel = null;
+  root.querySelectorAll('[data-ac3-panel]').forEach(function(panel) {
+    var active = panel.getAttribute('data-ac3-panel') === key;
+    panel.hidden = !active;
+    panel.classList.remove('is-switching');
+    if (active) activePanel = panel;
+  });
+  if (activePanel) {
+    activePanel.offsetWidth;
+    activePanel.classList.add('is-switching');
+    window.setTimeout(function() {
+      activePanel.classList.remove('is-switching');
+    }, 420);
+  }
+});
+function ac3ToggleGuideItem(item) {
+  var list = item.closest('.ac3-guide-timeline');
+  if (!list) return;
+  var willOpen = !item.classList.contains('is-active');
+  list.querySelectorAll('.ac3-guide-item.is-active').forEach(function(other) {
+    other.classList.remove('is-active');
+  });
+  if (willOpen) item.classList.add('is-active');
+}
+document.addEventListener('click', function(event) {
+  var item = event.target.closest('.ac3-guide-item');
+  if (!item) return;
+  ac3ToggleGuideItem(item);
+});
+document.addEventListener('keydown', function(event) {
+  if (event.key !== 'Enter' && event.key !== ' ') return;
+  var item = event.target.closest('.ac3-guide-item');
+  if (!item) return;
+  event.preventDefault();
+  ac3ToggleGuideItem(item);
+});
+document.addEventListener('toggle', function(event) {
+  var item = event.target.closest('details.ac3-faq-item');
+  if (!item || !item.open) return;
+  var list = item.closest('.ac3-faq-list');
+  if (!list) return;
+  list.querySelectorAll('details.ac3-faq-item[open]').forEach(function(other) {
+    if (other !== item) other.open = false;
+  });
+}, true);
+document.addEventListener('toggle', function(event) {
+  var item = event.target.closest('details.ac3-price-mobile-note');
+  if (!item || !item.open) return;
+  var table = item.closest('.ac3-price-table');
+  if (!table) return;
+  table.querySelectorAll('details.ac3-price-mobile-note[open]').forEach(function(other) {
+    if (other !== item) other.open = false;
+  });
+}, true);
+function ac3InitCarousels(scope) {
+  (scope || document).querySelectorAll('[data-ac3-carousel]').forEach(function(carousel) {
+    if (carousel.dataset.ac3CarouselReady === '1') return;
+    var track = carousel.querySelector('.ac3-carousel-track');
+    var slides = Array.prototype.slice.call(carousel.querySelectorAll('.ac3-carousel-slide'));
+    if (!track || slides.length < 2) return;
+    carousel.dataset.ac3CarouselReady = '1';
+    var index = 0;
+    var timer = null;
+    var animating = false;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var setSlideControls = function(slide, active) {
+      if (active) {
+        slide.removeAttribute('aria-hidden');
+      } else {
+        slide.setAttribute('aria-hidden', 'true');
+      }
+      slide.querySelectorAll('[data-ac3-carousel-prev],[data-ac3-carousel-next]').forEach(function(button) {
+        button.tabIndex = active ? 0 : -1;
+      });
+    };
+    var clearSlideState = function() {
+      slides.forEach(function(slide) {
+        slide.classList.remove('ac3-cube-front', 'ac3-cube-side-next', 'ac3-cube-side-prev');
+        setSlideControls(slide, false);
+      });
+    };
+    var setDepth = function() {
+      var depth = Math.max(1, Math.round(track.clientWidth / 2));
+      track.style.setProperty('--ac3-cube-depth', depth + 'px');
+      track.style.setProperty('--ac3-cube-depth-negative', '-' + depth + 'px');
+    };
+    var setFront = function(nextIndex, instant) {
+      if (instant) track.classList.add('ac3-cube-resetting');
+      track.classList.remove('ac3-cube-animate-next', 'ac3-cube-animate-prev');
+      clearSlideState();
+      index = (nextIndex + slides.length) % slides.length;
+      slides[index].classList.add('ac3-cube-front');
+      setSlideControls(slides[index], true);
+      if (instant) {
+        void track.offsetWidth;
+        track.classList.remove('ac3-cube-resetting');
+      }
+    };
+    setDepth();
+    setFront(0);
+    var goTo = function(nextIndex) {
+      if (animating) return;
+      var targetIndex = (nextIndex + slides.length) % slides.length;
+      if (targetIndex === index) return;
+      var direction = targetIndex === (index - 1 + slides.length) % slides.length ? -1 : 1;
+      var currentSlide = slides[index];
+      var targetSlide = slides[targetIndex];
+      setDepth();
+      clearSlideState();
+      currentSlide.classList.add('ac3-cube-front');
+      targetSlide.classList.add(direction > 0 ? 'ac3-cube-side-next' : 'ac3-cube-side-prev');
+      setSlideControls(currentSlide, true);
+      if (reduceMotion) {
+        setFront(targetIndex, true);
+        return;
+      }
+      animating = true;
+      track.classList.remove('ac3-cube-animate-next', 'ac3-cube-animate-prev');
+      void track.offsetWidth;
+      track.classList.add(direction > 0 ? 'ac3-cube-animate-next' : 'ac3-cube-animate-prev');
+      var finished = false;
+      var finishTimer = null;
+      var finish = function() {
+        if (finished) return;
+        finished = true;
+        if (finishTimer) window.clearTimeout(finishTimer);
+        animating = false;
+        setFront(targetIndex, true);
+      };
+      var onTransitionEnd = function(event) {
+        if (event.target !== track) return;
+        track.removeEventListener('transitionend', onTransitionEnd);
+        finish();
+      };
+      track.addEventListener('transitionend', onTransitionEnd);
+      finishTimer = window.setTimeout(function() {
+        track.removeEventListener('transitionend', onTransitionEnd);
+        finish();
+      }, 2050);
+    };
+    var stop = function() {
+      if (timer) window.clearInterval(timer);
+      timer = null;
+    };
+    var start = function() {
+      stop();
+      timer = window.setInterval(function() {
+        goTo(index + 1);
+      }, 9500);
+    };
+    carousel.addEventListener('click', function(event) {
+      var prev = event.target.closest('[data-ac3-carousel-prev]');
+      var next = event.target.closest('[data-ac3-carousel-next]');
+      if (!prev && !next) return;
+      event.preventDefault();
+      if (prev && carousel.contains(prev)) goTo(index - 1);
+      if (next && carousel.contains(next)) goTo(index + 1);
+      start();
+    });
+    carousel.addEventListener('mouseenter', stop);
+    carousel.addEventListener('mouseleave', start);
+    carousel.addEventListener('focusin', stop);
+    carousel.addEventListener('focusout', start);
+    window.addEventListener('resize', function() {
+      setDepth();
+      setFront(index, true);
+    });
+    start();
+  });
+}
+function ac3InitFloatingCta(scope) {
+  var root = scope || document;
+  var cta = root.querySelector('.ac3-floating-cta');
+  var finalSection = root.querySelector('#ac3-cta');
+  if (!cta || !finalSection || cta.dataset.ac3HideReady === '1') return;
+  cta.dataset.ac3HideReady = '1';
+  var setHidden = function(hidden) {
+    cta.classList.toggle('is-hidden', !!hidden);
+  };
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        setHidden(entry.isIntersecting);
+      });
+    }, { threshold: 0.01, rootMargin: '0px 0px -20% 0px' });
+    observer.observe(finalSection);
+    return;
+  }
+  var check = function() {
+    var rect = finalSection.getBoundingClientRect();
+    setHidden(rect.top < window.innerHeight * .82);
+  };
+  window.addEventListener('scroll', check, { passive: true });
+  window.addEventListener('resize', check);
+  check();
+}
+document.addEventListener('DOMContentLoaded', function() {
+  ac3InitCarousels(document);
+  ac3InitFloatingCta(document);
+});
+window.addEventListener('load', function() {
+  ac3InitCarousels(document);
+  ac3InitFloatingCta(document);
+});
+</script>
+</body>
+</html>

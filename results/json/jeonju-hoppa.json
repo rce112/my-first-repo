@@ -1,0 +1,190 @@
+{
+  "sections": [
+    {
+      "id": "intro",
+      "title": "",
+      "body": "<section class=\"ac3-hero ac3-generated-hero\" style=\"--ac3-hero-bg:url('https://allchoice.co.kr/wp-content/uploads/2026/05/premium-lounge-bg-05.webp')\">\n  <div class=\"ac3-hero-media\">\n    <div class=\"ac3-hero-content\">\n      <div class=\"ac3-hero-badges\">\n        <span class=\"ac3-eyebrow\">전주 만족도 1등</span>\n        <span class=\"ac3-eyebrow\">정찰제 상담</span>\n        <span class=\"ac3-eyebrow\">단체 환영</span>\n      </div>\n      <h1 class=\"ac3-hero-title\"><span class=\"ac3-title-line\">전주호빠</span> <span class=\"ac3-title-line\"><span class=\"ac3-accent\">바가지 없는 정찰제 맞춤</span> 추천</span></h1>\n      <p class=\"ac3-hero-desc\">1인 방문이셔도, 단체 모임이셔도 상황에 맞는 최적의 룸을 찾아드립니다. 전주에서 현재 빠르게 상담 가능한 곳의 주대와 시스템을 실시간으로 확인하고 다이렉트로 안내해 드립니다.</p>\n    </div>\n  </div>\n  <div class=\"ac3-hero-points\">\n    <div class=\"ac3-point-card\"><strong class=\"ac3-point-title\"><span class=\"ac3-icon-label\"><span class=\"ac3-ui-icon\" dir=\"ltr\" aria-hidden=\"true\">💸</span><span class=\"ac3-icon-text\">투명한 정찰제</span></span></strong><span class=\"ac3-point-text\">바가지 없는 정직한 요금</span></div>\n    <div class=\"ac3-point-card\"><strong class=\"ac3-point-title\"><span class=\"ac3-icon-label\"><span class=\"ac3-ui-icon\" dir=\"ltr\" aria-hidden=\"true\">👀</span><span class=\"ac3-icon-text\">눈이 즐거운 라인업</span></span></strong><span class=\"ac3-point-text\">스타일과 마인드를 겸비한 라인업</span></div>\n    <div class=\"ac3-point-card\"><strong class=\"ac3-point-title\"><span class=\"ac3-icon-label\"><span class=\"ac3-ui-icon\" dir=\"ltr\" aria-hidden=\"true\">🚗</span><span class=\"ac3-icon-text\">인근 지역 픽업</span></span></strong><span class=\"ac3-point-text\">위치와 인원만 말씀해 주시면 즉시 출발</span></div>\n  </div>\n</section>",
+      "raw": true
+    },
+    {
+      "id": "business",
+      "title": "영업 안내",
+      "body": "<ul><li>영업시간: 20:00~05:00</li><li>총 안쏘는 정직한 안내</li><li>문의 시 인원수와 희망 시간대를 먼저 확인합니다.</li></ul>"
+    },
+    {
+      "id": "price",
+      "title": "가격 안내",
+      "body": "<table><tbody><tr><th>기본 주대</th><td>10만원 대</td><td>주대는 실제 방문조건에 따라 달라질 수 있습니다.</td></tr><tr><th>TC</th><td>3</td><td>진행 전 기준 인원과 시간을 다시 확인합니다.</td></tr><tr><th>진행 기준</th><td>방문 기준</td><td>방문 목적과 동선에 맞춰 안내합니다.</td></tr><tr><th>추가 확인</th><td>상담 기준</td><td>인원, 시간, 동선에 따라 최종 조건을 안내합니다.</td></tr></tbody></table>"
+    },
+    {
+      "id": "checklist",
+      "title": "방문 전 체크리스트",
+      "body": "<ol><li>고객님의 예산과 취향을 먼저 정확히 파악합니다.</li><li>투명한 주대와 TC를 사전에 확정 짓고 시작합니다.</li><li>눈치 보지 않는 편안한 분위기 속에서 무한 초이스를 진행합니다.</li><li>사건 사고 없는 깔끔한 마무리까지 담당 실장이 책임집니다.</li></ol>"
+    },
+    {
+      "id": "usecase",
+      "title": "상황별 이용 안내",
+      "body": "<ul><li>지금 전주에서 사이즈 확실하고 당일 출근율 높은 곳은 어디일까요? 여기저기 묻지 마시고 문의 남겨주세요. 현재 고객님 위치와 원하시는 취향을 말씀해 주시면, 오늘 가장 물 좋은 업소로 대기 없이 즉시 매칭해 드립니다.</li><li>검증되지 않은 곳에서 시간 낭비하지 마세요. 전주 전 지역에서 재방문율이 가장 뛰어난 곳들만 모아 거짓 없이 당일 룸 컨디션을 브리핑해 드립니다.</li><li>처음 방문하시거나 타 지역에서 오신 분들도 단골처럼 모십니다. 전주에서 가장 재방문율이 높은 매장들의 실시간 상황을 파악하여, 오늘 고객님의 모임 성격에 가장 잘 맞는 곳으로 안내해 드립니다.</li><li>이용하시기 전 오늘 출근부와 주대 10만원 대, TC 3을 함께 확인해 보세요. 원하시는 시간대의 대기 상황과 이동 동선을 모두 고려하여 가장 합리적이고 편안한 일정을 완성해 드립니다.</li></ul>"
+    },
+    {
+      "id": "care_pickup",
+      "title": "케어와 픽업",
+      "body": "<h3>술자리 직후 최단 거리 큐레이팅</h3>\n<p>2차, 3차 장소를 급하게 찾으실 때 전주 전체의 룸 상황을 실시간으로 체크해 드립니다. 도착 즉시 초이스가 가능하도록 가장 효율적인 동선으로 안내해 드립니다.</p>"
+    },
+    {
+      "id": "no_bad_price",
+      "title": "내상방지와 정찰제",
+      "body": "<h3>숨겨진 \"바가지\" 요금 완벽 차단</h3>\n<p>전주호빠를 처음 찾으실 때 가장 걱정하시는 \"바가지\" 요금. 저희가 앞장서서 근절합니다. 주대 10만원 대, TC 3 기준으로 안내됩니다.</p>\n<ul>\n  <li>현장에서 갑자기 말이 바뀌는 일이 절대 없습니다.</li>\n  <li>이벤트 명목으로 추가 결제를 유도하지 않습니다.</li>\n  <li>기본 세팅만으로도 충분히 즐겁게 노실 수 있게 준비합니다.</li>\n  <li>모든 견적은 카톡이나 문자로 남겨드려 투명하게 보증합니다.</li>\n</ul>"
+    },
+    {
+      "id": "faq",
+      "title": "자주 묻는 질문",
+      "body": "<ul><li>전주 처음 문의도 가능한가요? 인원과 예산을 알려주시면 순서대로 안내합니다.</li><li>주대와 TC는 방문 전 다시 확인합니다.</li></ul>"
+    },
+    {
+      "id": "cta",
+      "title": "문의 안내",
+      "body": "<ul><li>간판 이름보다 중요한 것은 \"내상 없는 확실한 라인업\"과 \"투명한 견적\"입니다. 시간대별로 달라지는 에이스 대기 상황을 실시간으로 확인하시고, 지금 바로 가장 완벽한 자리를 선점해 보세요.</li></ul>"
+    },
+    {
+      "id": "links",
+      "title": "관련 지역",
+      "body": "[ac3_link]"
+    }
+  ],
+  "provider": "dry-run",
+  "seo": {
+    "title": "전주호빠 정찰제 주대 | 당일 룸 현황",
+    "description": "바가지 걱정 끝! 전주 전 지역 내상 제로 매장만 선별했습니다. 2026년 6월 기준 가장 수질 좋고 룸 컨디션이 우수한 곳으로 1:1 맞춤 안내를 도와드립니다.",
+    "h1": "전주호빠 바가지 없는 정찰제 맞춤 추천"
+  },
+  "brand_icon": "❤️‍🔥",
+  "prompt_payload": {
+    "task": "지역 호빠 페이지용 고유 본문 생성",
+    "rules": [
+      "한국어로 작성한다.",
+      "허위 사실, 확정 보장, 실제로 확인되지 않은 평점/후기/순위는 쓰지 않는다.",
+      "입력 필드값을 최대한 자연스럽게 사용한다.",
+      "같은 문장 구조를 반복하지 않는다.",
+      "결과는 JSON만 반환한다.",
+      "각 section body는 HTML 조각으로 작성한다. h2, class, style은 쓰지 말고 p, ul, ol 중심으로 사용한다.",
+      "section 제목과 h3 디자인은 렌더러가 처리하므로 일반 섹션 body에는 h3를 만들지 않는다.",
+      "intro section은 파이썬 로컬 풀에서 생성하므로 만들지 않는다.",
+      "links section은 본문을 생성하지 말고 shortcode 값만 넣는다."
+    ],
+    "output_schema": {
+      "seo": {
+        "title": "string",
+        "description": "string",
+        "h1": "string"
+      },
+      "sections": [
+        {
+          "id": "business",
+          "title": "string",
+          "body": "html string"
+        }
+      ]
+    },
+    "page": {
+      "slug": "jeonju-hoppa",
+      "title": "전주호빠",
+      "area": "전주",
+      "keyword": "전주호빠",
+      "mode": "shop",
+      "price": "10만원 대",
+      "tc": "3",
+      "shop_name": "",
+      "address": "전북 전주시 완산구",
+      "hours": "20:00~05:00",
+      "shop_feature": "총 안쏘는 정직한 안내",
+      "landmarks": [
+        "전주한옥마을",
+        "객리단길"
+      ],
+      "near": [
+        "익산",
+        "군산"
+      ],
+      "subregions": [
+        "완산구",
+        "덕진구"
+      ],
+      "commercial": [
+        "직장인 회식이 잦은 상권이라 1차 후 늦은 시간 방문 문의가 많은 편입니다."
+      ]
+    },
+    "plan": {
+      "fixed_sections": [
+        "intro",
+        "business",
+        "price",
+        "faq",
+        "cta",
+        "links"
+      ],
+      "variable_sections": [
+        {
+          "section_id": "checklist",
+          "slot": "A",
+          "title": "방문 전 체크리스트",
+          "layout": "checklist",
+          "mode": "all",
+          "requires_shop_name": false,
+          "requires_near": false
+        },
+        {
+          "section_id": "usecase",
+          "slot": "B",
+          "title": "상황별 이용 안내",
+          "layout": "tabs",
+          "mode": "all",
+          "requires_shop_name": false,
+          "requires_near": false
+        },
+        {
+          "section_id": "care_pickup",
+          "slot": "C",
+          "title": "케어와 픽업",
+          "layout": "steps",
+          "mode": "shop",
+          "requires_shop_name": false,
+          "requires_near": false
+        },
+        {
+          "section_id": "no_bad_price",
+          "slot": "B",
+          "title": "내상방지와 정찰제",
+          "layout": "cards",
+          "mode": "shop",
+          "requires_shop_name": false,
+          "requires_near": false
+        }
+      ],
+      "seed": "jeonju-hoppa"
+    },
+    "section_guides": {
+      "business": "영업 안내. 영업시간, 문의 전 확인점, 운영 기준을 안내.",
+      "price": "가격 안내. 주대와 TC를 투명하게 설명하되 확정 표현은 피함.",
+      "checklist": "방문 전 체크리스트. 확인할 조건을 짧고 명확한 항목으로 정리.",
+      "usecase": "단체, 혼술, 생일파티 등 상황별 이용 안내. 렌더러에서 탭 디자인으로 표시.",
+      "care_pickup": "케어와 픽업. 가게 전용.",
+      "no_bad_price": "내상방지/정찰제 강조. 가게 전용.",
+      "faq": "FAQ 4개. 초보 문의자가 실제로 물을 법한 질문과 답변.",
+      "cta": "마무리 CTA. 과장 없이 문의 유도.",
+      "links": "내부링크 숏코드 자리. 직접 문장 생성하지 말고 placeholder만 둠."
+    },
+    "sections_to_generate": [
+      "business",
+      "price",
+      "checklist",
+      "usecase",
+      "care_pickup",
+      "no_bad_price",
+      "faq",
+      "cta",
+      "links"
+    ]
+  },
+  "similarity_warnings": []
+}
