@@ -4,6 +4,5 @@ __all__ = [
     "prompts",
     "providers",
     "render",
-    "similarity",
-    "uploader",
+    "infra",
 ]

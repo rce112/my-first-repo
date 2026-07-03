@@ -4,11 +4,9 @@
     "max": 3
   },
   "similarity_threshold": 0.72,
-  "output_shortcodes": {
-    "css": "",
-    "cta": "[ac3_cta]",
-    "links": "[ac3_link]"
-  },
+  "similarity_max_attempts": 3,
+  "region_context_path": "engine/region_context.json",
+  "image_output_dir": "C:\\Users\\smtp1\\Documents\\ac3\\results\\images",
   "wordpress": {
     "post_type": "pages",
     "status": "draft"

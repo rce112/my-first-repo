@@ -1,0 +1,259 @@
+{
+  "sections": [
+    {
+      "id": "checklist",
+      "title": "동성로호빠, 호출 전 체크",
+      "body": "<ol><li>현재 계신 곳의 위치를 알려주세요. 동성로 중심 상권은 물론, 인근 지역까지 신속하게 찾아갑니다.</li><li>이용하실 공간의 분위기와 편의성을 확인해 주세요. 프라이빗한 시간을 위한 최적의 환경을 제안합니다.</li><li>원하시는 이용 시간대를 미리 알려주시면, 더욱 여유롭고 만족스러운 스케줄을 조율해 드립니다.</li><li>고객님의 이동이 필요한 상황인지, 저희가 직접 찾아가길 원하시는지 편하게 말씀해 주세요.</li></ol>"
+    },
+    {
+      "id": "route",
+      "title": "동성로 어디든 신속한 출장",
+      "body": "<ul><li>동성로 중심: 중앙로역, 반월당역, 로데오거리 등 동성로 핵심 상권은 물론, 2.28기념중앙공원 인근까지 가장 빠른 경로로 찾아갑니다.</li><li>인근 생활권: 반월당, 교동, 삼덕동, 동인동 등 동성로 인접 지역에서도 부담 없이 불러주세요. 짧은 이동 시간으로 만족을 드립니다.</li><li>외곽 및 대구역 방면: 대구역을 포함한 다소 떨어진 지역도 걱정 마세요. 고객님이 계신 곳까지 최대한 신속하게 이동하여 편안한 시간을 만들어 드립니다.</li></ul>"
+    },
+    {
+      "id": "dispatch_speed",
+      "title": "동성로 빠른 출장 시스템",
+      "description": "동성로 어디든, 고객님이 원하시는 곳으로 가장 빠르게 달려가 품격 있는 시간을 선사합니다. 복잡한 절차 없이, 오직 고객님만을 위한 프라이빗 케어를 경험해 보세요.",
+      "items": [],
+      "item_target": 0
+    },
+    {
+      "id": "lineup",
+      "title": "프라이빗 라인업 확인",
+      "description": "고객님의 취향에 꼭 맞는 분을 만날 수 있도록, 엄선된 오늘의 라인업을 친절히 안내해 드립니다. 설레는 만남을 지금 바로 확인해 보세요.",
+      "items": [
+        {
+          "label": "취향 맞춤",
+          "title": "고객님의 스타일을 먼저 생각합니다",
+          "body": "조용하고 섬세한 케어를 원하시나요? 활기차고 유쾌한 분을 선호하시나요? 고객님의 취향을 먼저 여쭤보고, 그에 맞는 최적의 라인업을 추천해 드립니다. 만족스러운 시간을 위한 첫걸음입니다."
+        },
+        {
+          "label": "실시간 대기",
+          "title": "지금 바로 만날 수 있는 분들",
+          "body": "실시간으로 대기 중인 분들의 정보를 투명하게 안내해 드립니다. 오랜 기다림 없이, 고객님이 원하실 때 바로 편안한 만남을 가질 수 있도록 신속하게 도와드립니다. 궁금한 점은 언제든 문의해 주세요."
+        }
+      ],
+      "item_target": 2
+    },
+    {
+      "id": "faq",
+      "title": "궁금증 해소, 편하게 문의하세요",
+      "items": [
+        {
+          "question": "몇 명까지 가능할까요?",
+          "answer": "고객님께서 원하시는 인원에 맞춰 최적의 인원을 준비해 드립니다. 자세한 내용은 편하게 문의해 주시면 친절히 안내해 드리겠습니다."
+        },
+        {
+          "question": "동성로 외 지역도 출장되나요?",
+          "answer": "네, 동성로 중심은 물론 인근 반월당, 교동, 삼덕동 등 대구 시내권 전역에서 출장 서비스를 이용하실 수 있습니다. 고객님이 계신 곳으로 신속하게 찾아가겠습니다."
+        }
+      ]
+    }
+  ],
+  "provider": "gemini",
+  "model": "gemini-2.5-flash",
+  "prompt_payload": {
+    "task": "AC3 본문 섹션 생성",
+    "page_context": {
+      "area": "동성로",
+      "keyword": "동성로호빠",
+      "service_type": "dispatch",
+      "region_group": "",
+      "has_shop_name": false
+    },
+    "region_context": {
+      "keyword": "동성로호빠",
+      "area": "동성로",
+      "region_group": "",
+      "subregions": [],
+      "landmarks": [
+        "중앙로역",
+        "반월당역",
+        "2.28기념중앙공원",
+        "동성로 로데오거리",
+        "대구역",
+        "CGV 대구한일"
+      ],
+      "near": [
+        "반월당",
+        "교동",
+        "삼덕동",
+        "대구역",
+        "종로",
+        "동인동"
+      ],
+      "commercial_traits": [
+        "젊음의 거리",
+        "쇼핑 중심지",
+        "유흥 상권",
+        "다양한 음식점",
+        "카페 거리",
+        "대중교통 중심지"
+      ]
+    },
+    "content_rules": [
+      "고객을 적극적으로 유치하는 자신감 있는 영업 관점으로 쓴다.",
+      "업소명, 전화번호, 주소, 영업시간, 구체적인 주대와 TC 금액은 쓰지 않는다. 해당 정보는 PHP [ac3]가 출력한다.",
+      "h2는 title_hint를 우선 참고해 8~24자 안팎의 짧은 명사구로 쓴다. page_context.keyword는 전체 h2 중 1~2개에만 자연스럽게 쓴다.",
+      "page_context.area, keyword, region_group만으로 지역성을 살린다. 확신 없는 세부 지명은 만들지 말고 중심상권, 시내권, 인근 생활권처럼 쓴다.",
+      "region_context의 subregions, landmarks, near, commercial_traits에 값이 있으면 본문과 FAQ에 자연스럽게 녹인다.",
+      "설명형 섹션의 items[].label은 2~6자의 짧은 명사구로 쓴다.",
+      "설명형 섹션의 items[].title은 h3 제목이다. 8~28자 안팎으로 쓰고 label과 같은 말을 반복하지 않는다.",
+      "faq는 items 배열에 AI 생성 질문 1~2개만 작성한다. 고정 질문은 시스템이 따로 붙인다.",
+      "faq items[].question은 14자 이내의 짧은 질문으로 쓴다.",
+      "이 페이지는 고객을 직접 찾아가는 출장 서비스 홍보 카피다.",
+      "매장 입장, 룸 방문, 업소 방문처럼 보이는 표현은 쓰지 않는다.",
+      "writing_profile의 voice_instruction과 structure_instruction을 전체 문체에 자연스럽게 반영한다."
+    ],
+    "output_rules": [
+      "JSON 객체만 반환한다. 마크다운 코드블록, 설명문, 주석은 쓰지 않는다.",
+      "sections_to_generate에 포함된 섹션만 생성하고 section_prompts의 output_contract를 따른다.",
+      "first_visit, checklist body는 <ol><li>...</li></ol> 형식만 사용한다.",
+      "route, usecase body는 <ul><li>탭명: 설명문</li></ul> 형식만 사용한다.",
+      "body 안에는 p, h3, div, article 같은 중첩 태그를 넣지 않는다.",
+      "설명형 섹션은 body 대신 description과 items 배열을 작성하고, items[].body에는 HTML 태그를 넣지 않는다."
+    ],
+    "sections_to_generate": [
+      "checklist",
+      "route",
+      "dispatch_speed",
+      "lineup",
+      "faq"
+    ],
+    "section_prompts": [
+      {
+        "section_id": "checklist",
+        "layout": "list",
+        "prompt_id": "dispatch_before_call",
+        "title_hint": "호출 전 체크리스트",
+        "focus": "출장 호출 전에 위치와 조건만 맞추면 바로 편하게 이용할 수 있다는 장점을 쓴다.",
+        "required_points": [
+          "현재 위치",
+          "이용 공간",
+          "희망 시간",
+          "이동 가능 여부"
+        ],
+        "avoid": "매장 입장, 룸 방문, 업소 방문 표현을 쓰지 않는다.",
+        "angle": "출발 전 체크만으로 더 만족스러운 시간을 만들 수 있다는 장점을 강조한다.",
+        "item_target": 4,
+        "output_contract": {
+          "body": "<ol> 안에 li를 정확히 4개 작성",
+          "items": "사용하지 않음",
+          "description": "사용하지 않음"
+        }
+      },
+      {
+        "section_id": "route",
+        "layout": "tabs",
+        "prompt_id": "dispatch_route",
+        "title_hint": "이동 동선 안내",
+        "focus": "현재 위치 기준으로 빠르게 호출할 수 있다는 편리함과 즉시성을 강조한다.",
+        "required_points": [
+          "현재 위치",
+          "외곽 여부",
+          "이동 시간",
+          "가능 라인업"
+        ],
+        "avoid": "매장 방문 동선처럼 쓰지 않는다.",
+        "angle": "현재 위치에서 가까운 동선으로 더 편하게 즐길 수 있다는 장점을 보여준다.",
+        "item_target": 3,
+        "output_contract": {
+          "body": "<ul> 안에 '탭명: 설명문' 형태의 li를 정확히 3개 작성",
+          "items": "사용하지 않음",
+          "description": "사용하지 않음"
+        }
+      },
+      {
+        "section_id": "dispatch_speed",
+        "layout": "detail",
+        "prompt_id": "dispatch_fast_move",
+        "title_hint": "빠른 출장 시스템",
+        "focus": "현재 위치와 이용 공간에 맞춰 빠르게 호출할 수 있다는 즉시성과 만족감을 강조한다.",
+        "required_points": [
+          "현재 위치",
+          "이용 공간",
+          "도착 예상",
+          "가능 라인업"
+        ],
+        "avoid": "매장 입장, 룸 대기 같은 표현을 쓰지 않는다.",
+        "angle": "출장 가능 지역과 빠른 이동 흐름을 당장 부르고 싶게 표현한다.",
+        "item_target": 0,
+        "output_contract": {
+          "body": "사용하지 않음",
+          "description": "h2 아래에 들어갈 짧은 요약문 1개 작성",
+          "items": "items 배열을 정확히 0개 작성. 0이면 빈 배열"
+        }
+      },
+      {
+        "section_id": "lineup",
+        "layout": "detail",
+        "prompt_id": "lineup_match_flow",
+        "title_hint": "라인업 체크",
+        "focus": "취향에 맞는 라인업을 만날 수 있다는 기대감과 빠른 상담 욕구를 만든다.",
+        "required_points": [
+          "취향 확인",
+          "대기 여부",
+          "빠른 상담"
+        ],
+        "avoid": "초이스 결과를 무조건 보장한다는 식의 단정 표현은 쓰지 않는다.",
+        "angle": "당일 라인업과 초이스 기대감을 고객이 바로 느끼도록 쓴다.",
+        "item_target": 2,
+        "output_contract": {
+          "body": "사용하지 않음",
+          "description": "h2 아래에 들어갈 짧은 요약문 1개 작성",
+          "items": "items 배열을 정확히 2개 작성. 0이면 빈 배열"
+        }
+      },
+      {
+        "section_id": "faq",
+        "layout": "faq",
+        "prompt_id": "short_faq",
+        "title_hint": "자주 묻는 질문",
+        "focus": "고객이 문의 전 자주 궁금해할 질문을 짧게 만들고 답변은 부담 없이 상담으로 이어지게 쓴다. 가능하면 AI FAQ 중 1개는 지역 고유 정보나 방문 동선과 연결한다.",
+        "required_points": [
+          "사이즈",
+          "인원",
+          "초이스",
+          "당일 가능 여부",
+          "지역 기반 이동·방문 흐름 중 1~2개"
+        ],
+        "avoid": "주대, TC, 주소, 영업시간은 고정 FAQ에서 처리하므로 쓰지 않는다. 제공되지 않은 지명은 만들지 않는다.",
+        "item_target": 2,
+        "output_contract": "items 배열만 작성한다. 각 item은 question, answer를 포함한다."
+      }
+    ],
+    "output_schema": {
+      "sections": [
+        {
+          "id": "sections_to_generate 중 하나",
+          "title": "h2 제목",
+          "body": "list/tab 전용",
+          "description": "detail 전용 요약문",
+          "items": [
+            {
+              "label": "detail 라벨",
+              "title": "detail h3",
+              "body": "detail 본문",
+              "question": "faq 질문",
+              "answer": "faq 답변"
+            }
+          ]
+        }
+      ]
+    },
+    "php_ac3_sections": [
+      "header",
+      "intro",
+      "final_cta"
+    ],
+    "writing_profile": {
+      "voice_id": "private_care",
+      "voice_label": "프라이빗 케어형",
+      "voice_instruction": "조용하고 신경 써주는 1:1 케어 느낌을 부드럽게 살린다.",
+      "structure_id": "problem_clear",
+      "structure_label": "불안 해소형",
+      "structure_instruction": "헷갈리는 조건을 먼저 정리한 뒤 안심하고 문의하게 만든다."
+    }
+  },
+  "similarity_retries": 0
+}

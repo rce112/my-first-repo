@@ -1,82 +1,154 @@
 from __future__ import annotations
 
 import json
+from typing import Any
 
 from .fields import PageInput
 from .planner import PagePlan
 
 
-SECTION_GUIDE = {
-    "intro": "검색 의도에 바로 답하는 짧은 도입문. 지역, 상권특성, 핵심 조건을 자연스럽게 포함.",
-    "business": "영업 안내. 영업시간, 문의 전 확인점, 운영 기준을 안내.",
-    "price": "가격 안내. 주대와 TC를 투명하게 설명하되 확정 표현은 피함.",
-    "faq": "FAQ 4개. 초보 문의자가 실제로 물을 법한 질문과 답변.",
-    "cta": "마무리 CTA. 과장 없이 문의 유도.",
-    "links": "내부링크 숏코드 자리. 직접 문장 생성하지 말고 placeholder만 둠.",
-    "first_visit": "처음방문 가이드. 문의 전 준비할 내용을 3~4단계로 정리.",
-    "route": "인근지역 비교 동선. 입력된 인근지역을 기준으로 이동 흐름을 비교.",
-    "shop_profile": "업소명 집중 소개. 업소명이 있을 때만 업소 조건과 특징 중심.",
-    "usecase": "단체, 혼술, 생일파티 등 상황별 이용 안내. 렌더러에서 탭 디자인으로 표시.",
-    "lineup": "초이스/라인업 안내. 필드값을 넘어선 허위 사실은 만들지 않음.",
-    "checklist": "방문 전 체크리스트. 확인할 조건을 짧고 명확한 항목으로 정리.",
-    "no_bad_price": "내상방지/정찰제 강조. 가게 전용.",
-    "care_pickup": "케어와 픽업. 가게 전용.",
-    "dispatch_speed": "신속이동과 이동지역. 출장 전용.",
+GEMINI_SECTION_IDS = {
+    "first_visit",
+    "checklist",
+    "route",
+    "usecase",
+    "lineup",
+    "no_bad_price",
+    "care_pickup",
+    "dispatch_speed",
+    "faq",
 }
+
+COMMON_DETAIL_IDS = {
+    "lineup",
+    "no_bad_price",
+    "care_pickup",
+    "dispatch_speed",
+}
+
+
+def mode_rules(page: PageInput) -> list[str]:
+    if page.is_dispatch:
+        return [
+            "이 페이지는 고객을 직접 찾아가는 출장 서비스 홍보 카피다.",
+            "매장 입장, 룸 방문, 업소 방문처럼 보이는 표현은 쓰지 않는다.",
+        ]
+    return [
+        "이 페이지는 고객의 발걸음을 이끄는 매장 방문 홍보 카피다.",
+    ]
+
+
+def content_rules(page: PageInput) -> list[str]:
+    return [
+        "고객을 적극적으로 유치하는 자신감 있는 영업 관점으로 쓴다.",
+        "업소명, 전화번호, 주소, 영업시간, 구체적인 주대와 TC 금액은 쓰지 않는다. 해당 정보는 PHP [ac3]가 출력한다.",
+        "h2는 title_hint를 우선 참고해 8~24자 안팎의 짧은 명사구로 쓴다. page_context.keyword는 전체 h2 중 1~2개에만 자연스럽게 쓴다.",
+        "page_context.area, keyword, region_group만으로 지역성을 살린다. 확신 없는 세부 지명은 만들지 말고 중심상권, 시내권, 인근 생활권처럼 쓴다.",
+        "region_context의 subregions, landmarks, near, commercial_traits에 값이 있으면 본문과 FAQ에 자연스럽게 녹인다.",
+        "설명형 섹션의 items[].label은 2~6자의 짧은 명사구로 쓴다.",
+        "설명형 섹션의 items[].title은 h3 제목이다. 8~28자 안팎으로 쓰고 label과 같은 말을 반복하지 않는다.",
+        "faq는 items 배열에 AI 생성 질문 1~2개만 작성한다. 고정 질문은 시스템이 따로 붙인다.",
+        "faq items[].question은 14자 이내의 짧은 질문으로 쓴다.",
+    ]
+
+
+def output_rules(page: PageInput) -> list[str]:
+    return [
+        "JSON 객체만 반환한다. 마크다운 코드블록, 설명문, 주석은 쓰지 않는다.",
+        "sections_to_generate에 포함된 섹션만 생성하고 section_prompts의 output_contract를 따른다.",
+        "first_visit, checklist body는 <ol><li>...</li></ol> 형식만 사용한다.",
+        "route, usecase body는 <ul><li>탭명: 설명문</li></ul> 형식만 사용한다.",
+        "body 안에는 p, h3, div, article 같은 중첩 태그를 넣지 않는다.",
+        "설명형 섹션은 body 대신 description과 items 배열을 작성하고, items[].body에는 HTML 태그를 넣지 않는다.",
+    ]
+
+
+def section_prompts_for(plan: PagePlan, sections: list[str]) -> list[dict[str, Any]]:
+    output: list[dict[str, Any]] = []
+    for section_id in sections:
+        if section_id == "faq":
+            output.append({
+                "section_id": "faq",
+                "layout": "faq",
+                "prompt_id": "short_faq",
+                "title_hint": "자주 묻는 질문",
+                "focus": "고객이 문의 전 자주 궁금해할 질문을 짧게 만들고 답변은 부담 없이 상담으로 이어지게 쓴다. 가능하면 AI FAQ 중 1개는 지역 고유 정보나 방문 동선과 연결한다.",
+                "required_points": ["사이즈", "인원", "초이스", "당일 가능 여부", "지역 기반 이동·방문 흐름 중 1~2개"],
+                "avoid": "주대, TC, 주소, 영업시간은 고정 FAQ에서 처리하므로 쓰지 않는다. 제공되지 않은 지명은 만들지 않는다.",
+                "item_target": 2,
+                "output_contract": "items 배열만 작성한다. 각 item은 question, answer를 포함한다.",
+            })
+            continue
+        prompt = dict(plan.section_prompt_plan.get(section_id, {}))
+        if not prompt:
+            prompt = {
+                "section_id": section_id,
+                "layout": "detail" if section_id in COMMON_DETAIL_IDS else "list",
+                "prompt_id": section_id,
+                "title_hint": "",
+                "focus": "",
+                "required_points": [],
+                "avoid": "",
+                "item_target": plan.section_item_targets.get(section_id, 0),
+            }
+        output.append(prompt)
+    return output
 
 
 def build_prompt_payload(page: PageInput, plan: PagePlan) -> dict:
     variable_sections = [section.section_id for section in plan.variable_sections]
-    sections = ["business", "price", *variable_sections, "faq", "cta", "links"]
-    return {
-        "task": "지역 호빠 페이지용 고유 본문 생성",
-        "rules": [
-            "한국어로 작성한다.",
-            "허위 사실, 확정 보장, 실제로 확인되지 않은 평점/후기/순위는 쓰지 않는다.",
-            "입력 필드값을 최대한 자연스럽게 사용한다.",
-            "같은 문장 구조를 반복하지 않는다.",
-            "결과는 JSON만 반환한다.",
-            "각 section body는 HTML 조각으로 작성한다. h2, class, style은 쓰지 말고 p, ul, ol 중심으로 사용한다.",
-            "section 제목과 h3 디자인은 렌더러가 처리하므로 일반 섹션 body에는 h3를 만들지 않는다.",
-            "intro section은 파이썬 로컬 풀에서 생성하므로 만들지 않는다.",
-            "links section은 본문을 생성하지 말고 shortcode 값만 넣는다.",
-        ],
-        "output_schema": {
-            "seo": {"title": "string", "description": "string", "h1": "string"},
-            "sections": [
-                {
-                    "id": "business",
-                    "title": "string",
-                    "body": "html string",
-                }
-            ],
-        },
-        "page": {
-            "slug": page.slug,
-            "title": page.title,
+    sections = [section_id for section_id in variable_sections if section_id in GEMINI_SECTION_IDS]
+    if "faq" not in sections:
+        sections.append("faq")
+    content_rules_list = [*content_rules(page), *mode_rules(page)]
+    output_rules_list = output_rules(page)
+    content_profile = {key: value for key, value in plan.content_profile.items() if value}
+    if content_profile:
+        content_rules_list.append("writing_profile의 voice_instruction과 structure_instruction을 전체 문체에 자연스럽게 반영한다.")
+
+    payload = {
+        "task": "AC3 본문 섹션 생성",
+        "page_context": {
             "area": page.area,
             "keyword": page.keyword,
-            "mode": page.mode_key,
-            "price": page.price_display,
-            "tc": page.tc_display,
-            "shop_name": page.shop_name,
-            "address": page.address,
-            "hours": page.hours,
-            "shop_feature": page.shop_feature,
-            "landmarks": page.landmarks,
-            "near": page.near,
-            "subregions": page.subregions,
-            "commercial": page.commercial,
+            "service_type": page.mode_key,
+            "region_group": page.region_group,
+            "has_shop_name": page.has_shop_name,
         },
-        "plan": plan.to_dict(),
-        "section_guides": {section_id: SECTION_GUIDE.get(section_id, "") for section_id in sections},
+        "region_context": page.region_context,
+        "content_rules": content_rules_list,
+        "output_rules": output_rules_list,
         "sections_to_generate": sections,
+        "section_prompts": section_prompts_for(plan, sections),
+        "output_schema": {
+            "sections": [
+                {
+                    "id": "sections_to_generate 중 하나",
+                    "title": "h2 제목",
+                    "body": "list/tab 전용",
+                    "description": "detail 전용 요약문",
+                    "items": [
+                        {
+                            "label": "detail 라벨",
+                            "title": "detail h3",
+                            "body": "detail 본문",
+                            "question": "faq 질문",
+                            "answer": "faq 답변",
+                        }
+                    ],
+                }
+            ]
+        },
+        "php_ac3_sections": ["header", "intro", "final_cta"],
     }
+    if content_profile:
+        payload["writing_profile"] = content_profile
+    return payload
 
 
 def prompt_text(payload: dict) -> str:
     return (
         "아래 JSON 지시문에 맞춰 출력 스키마와 동일한 JSON만 반환하세요.\n"
-        "마크다운 코드블록은 쓰지 마세요.\n\n"
+        "마크다운 코드블록, 설명문, 주석은 쓰지 마세요.\n\n"
         + json.dumps(payload, ensure_ascii=False, indent=2)
     )

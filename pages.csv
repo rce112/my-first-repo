@@ -1,3 +1,27 @@
-slug,title,area,mode,price,tc,shop_name,phone,address,hours,shop_feature,landmarks,near,subregions,commercial
-jeonju-hoppa,전주호빠,전주,가게,,3,,01012345678,전북 전주시 완산구,20:00~05:00,총 안쏘는 정직한 안내,전주한옥마을|객리단길,익산|군산,완산구|덕진구,직장인 회식이 잦은 상권이라 1차 후 늦은 시간 방문 문의가 많은 편입니다.
-busan-dispatch,부산 출장호빠,부산,출장,,3,부산 프라이빗,01098765432,부산 전지역,24시간,숙소 기준 신속 배차,해운대|광안리,김해|양산,해운대구|수영구,관광지와 숙박시설 동선이 가까워 이동 없이 이용하려는 문의가 많습니다.
+﻿status,slug,title,parent_slug,service_type,ac3_card,image_urls
+O,jeonju-hostbar,전주호빠,jeonbuk,출장,출장|출장|6만원||010-9416-1814||,https://allchoice.co.kr/wp-content/uploads/2026/06/전주호빠_1등_4956-300x158.webp?wpId=12570
+O,sangmu-hostbar,상무지구 호빠,gwangju,출장,출장|출장|6만원||010-3021-7181||,https://allchoice.co.kr/wp-content/uploads/2026/06/치평동호빠_추천_리스트_5090-300x158.webp?wpId=12544
+O,cheomdan-hostbar,첨단지구 호빠,gwangju,출장,출장|출장|6만원||010-2771-0240||,https://allchoice.co.kr/wp-content/uploads/2026/06/첨단지구호빠_투명한_정찰제_9848-300x158.webp?wpId=12543
+O,daldong-hostbar,달동호빠,ulsan,출장,출장|출장|5만원||010-8986-7779||,https://allchoice.co.kr/wp-content/uploads/2026/06/달동호빠_빠른문의_가능_6688-300x158.webp?wpId=12530
+O,cheongju-hostbar,청주호빠,chungbuk,출장,출장|출장|5만원||010-8212-3528||,https://allchoice.co.kr/wp-content/uploads/2026/06/청주_출장전문_8185-300x158.webp?wpId=12572
+O,cheonan-hostbar,천안호빠,chungnam,출장,출장|출장|5만원||010-7777-5880||,https://allchoice.co.kr/wp-content/uploads/2026/06/천안호빠_만족도_1위_7681-300x158.webp?wpId=12571
+O,dunsan-hostbar,둔산동호빠,daejeon,출장,출장|출장|5만원||010-7658-1268||,https://allchoice.co.kr/wp-content/uploads/2026/06/둔산동_만족도_1위_9052-300x158.webp?wpId=12532
+O,juan-hostbar,주안호빠,incheon,출장,출장|출장|5만원||010-6671-4290||,https://allchoice.co.kr/wp-content/uploads/2026/06/주안_출장전문_1165-300x158.webp?wpId=12542
+O,seomyeon-hostbar,서면호빠,busan,출장,출장|출장|5만원||010-5818-6461||,https://allchoice.co.kr/wp-content/uploads/2026/06/서면_최대규모_박스_7937-300x158.webp?wpId=12535
+O,samsan-hostbar,삼산동호빠,ulsan,출장,출장|출장|5만원||010-4335-5210|ㄴ|,https://allchoice.co.kr/wp-content/uploads/2026/06/삼산동호빠_투명한_정찰제_7459-300x158.webp?wpId=12534
+O,suyu-hostbar,수유호빠,seoul,출장,출장|출장|5만원||010-4171-7220|서울특별시 강북구 미아동|,https://allchoice.co.kr/wp-content/uploads/2026/07/1____4839.webp
+O,guwol-hostbar,구월동호빠,incheon,출장,출장|출장|5만원||010-3877-8643||,https://allchoice.co.kr/wp-content/uploads/2026/06/구월동_만족도_1위_8760-300x158.webp?wpId=12529
+O,yeonsan-hostbar,연산동호빠,busan,출장,출장|출장|5만원||010-3646-8779||,https://allchoice.co.kr/wp-content/uploads/2026/06/연산동호빠_독보적_핫플_8269-300x158.webp?wpId=12539
+O,bupyeong-hostbar,부평호빠,incheon,출장,출장|출장|5만원||010-2349-9990||,https://allchoice.co.kr/wp-content/uploads/2026/06/부평호빠_실시간_문의_9169-300x158.webp?wpId=12533
+O,dongseong-hostbar,동성로호빠,daegu,출장,출장|출장|4만원||010-9394-3834||,https://allchoice.co.kr/wp-content/uploads/2026/06/동성로_찾아가는_서비스_5365-300x158.webp?wpId=12531
+O,suseong-hostbar,황금동호빠,daegu,출장,출장|출장|4만원||010-2365-2656||,https://allchoice.co.kr/wp-content/uploads/2026/06/수성구_황금동_1등_5744-300x158.webp?wpId=12536
+O,seongnam-hostbar,성남호빠,gyeonggi,가게,가게||5만원||010-7208-6773|경기도 성남시 수정구 신흥동|,https://allchoice.co.kr/wp-content/uploads/2026/07/24______1052.webp
+O,haeundae-hostbar,해운대호빠,busan,가게,가게||11만원(2시간)||010-8972-0079||,https://allchoice.co.kr/wp-content/uploads/2026/06/해운대호빠_투명한_정찰제_1389-300x158.webp?wpId=12545
+O,yuseong-hostbar,유성호빠,daejeon,가게,가게||10만원(3시간)||010-3432-7747||,https://allchoice.co.kr/wp-content/uploads/2026/06/유성호빠_24시간_예약_2016-300x158.webp?wpId=12540
+O,sokcho-hostbar,속초호빠,gangwon,가게,가게|20만원|5만원|카카오 한샘실장|010-3915-2080|강원특별자치도 속초시 교동 983-4|,https://allchoice.co.kr/wp-content/uploads/2026/05/속초호빠-외부-사진-225x300.webp?wpId=12358|https://allchoice.co.kr/wp-content/uploads/2026/05/속초호빠-카카오-한샘실장-명함-225x300.webp?wpId=12359|https://allchoice.co.kr/wp-content/uploads/2026/04/01KPC9M6CX9SSE2RZR9K6PJW36-1-300x166.webp?wpId=12067
+O,chungju-hostbar,충주호빠,chungbuk,가게,가게|20만원|5만원|보스|010-5807-2279|충청북도 충주시 금릉동 880번지 지하|,https://allchoice.co.kr/wp-content/uploads/2026/07/7818.webp
+O,wonju-hostbar,원주호빠,gangwon,가게,가게|20만원|5만원|S2|010-7631-6640|강원특별자치도 원주시 장미공원길 25-2|,https://allchoice.co.kr/wp-content/uploads/2026/05/wonju-hobba-s2-exterior-sign-225x300.webp?wpId=12345|https://allchoice.co.kr/wp-content/uploads/2026/05/wonjuhobba-s2-internal-hall-300x225.webp?wpId=12378|https://allchoice.co.kr/wp-content/uploads/2026/05/wonju-hobba-s2-room-interior-300x225.webp?wpId=12344|https://allchoice.co.kr/wp-content/uploads/2026/05/wonjuhobba-s2-Drink-price-menu.webp-300x237.webp?wpId=12380
+O,suwon-hostbar,수원호빠,gyeonggi,가게,가게|19만원|6만원||010-2813-1389|경기도 수원시 팔달구 인계동|,https://allchoice.co.kr/wp-content/uploads/2026/07/8448.webp
+O,gangnam-hostbar,강남호빠,seoul,가게,가게|19|6.5||010-8608-0725|서울특별시 강남구 역삼동|,https://allchoice.co.kr/wp-content/uploads/2026/07/8765.webp
+O,jangan-hostbar,장안동 호빠,seoul,가게,가게|18만원|5만원||010-2725-6669|서울특별시 동대문구 장안동|,https://allchoice.co.kr/wp-content/uploads/2026/07/7777.webp
+O,kondae-hostbar,건대호빠,seoul,가게,가게|14만원|6만원|태봉실장|010-2853-5844|서울특별시 성동구 송정동 66-259|,https://allchoice.co.kr/wp-content/uploads/2025/11/건대-호빠-300x171.jpg?wpId=3750|https://allchoice.co.kr/wp-content/uploads/2025/11/건대호빠-선수-초이스-300x225.jpg?wpId=3752|https://allchoice.co.kr/wp-content/uploads/2026/03/가게-내부-300x242.jpg?wpId=11273

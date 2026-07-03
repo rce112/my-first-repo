@@ -10,10 +10,8 @@ from abc import ABC, abstractmethod
 from html import escape
 
 from .fields import PageInput
-from .intro import build_intro
-from .planner import PagePlan
-from .prompts import build_prompt_payload, prompt_text
-from .sentence_pools import auto_body_for_section
+from .planner import COMMON_DETAIL_IDS, PagePlan
+from .prompts import GEMINI_SECTION_IDS, build_prompt_payload, prompt_text
 
 
 class ProviderError(RuntimeError):
@@ -26,122 +24,122 @@ class ContentProvider(ABC):
         raise NotImplementedError
 
 
+AUTO_TITLES = {
+    "first_visit": "첫 방문 안내",
+    "checklist": "방문 전 체크리스트",
+    "route": "근처 동선 안내",
+    "usecase": "목적별 이용 안내",
+    "lineup": "스페셜 라인업",
+    "no_bad_price": "투명한 정찰제",
+    "care_pickup": "완벽 케어 시스템",
+    "dispatch_speed": "빠른 출장 시스템",
+}
+
+
 def _section(title: str, body: str, section_id: str) -> dict:
     return {"id": section_id, "title": title, "body": body}
 
 
-def sentence(text: str, fallback: str = "") -> str:
-    cleaned = str(text or fallback or "").strip()
-    if not cleaned:
-        return ""
-    if cleaned[-1] in ".!?。？！":
-        return cleaned
-    return cleaned + "입니다."
+def generated_section_map(generated: dict) -> dict[str, dict]:
+    sections = generated.get("sections") if isinstance(generated.get("sections"), list) else []
+    by_id: dict[str, dict] = {}
+    for section in sections:
+        if not isinstance(section, dict):
+            continue
+        section_id = str(section.get("id") or "").strip()
+        body = str(section.get("body") or "").strip()
+        description = str(section.get("description") or "").strip()
+        has_items = isinstance(section.get("items"), list) and bool(section.get("items"))
+        if section_id in GEMINI_SECTION_IDS and (body or has_items or (section_id in COMMON_DETAIL_IDS and description)):
+            by_id[section_id] = section
+    return by_id
 
 
-def apply_python_intro(page: PageInput, generated: dict) -> dict:
-    intro = build_intro(page)
-    output = dict(generated or {})
-    sections = output.get("sections") if isinstance(output.get("sections"), list) else []
-    sections = [
-        section
-        for section in sections
-        if not (isinstance(section, dict) and str(section.get("id") or "") == "intro")
+def dry_run_section(page: PageInput, section_id: str, item_target: int | None = None) -> dict:
+    area_text = page.area or "지역"
+    area = escape(page.area or "지역")
+    landmark = escape(page.primary_landmark or page.area or "중심지")
+    near = escape(page.primary_near or page.area or "인근 지역")
+    title = AUTO_TITLES.get(section_id, section_id)
+
+    if section_id == "first_visit":
+        return _section(title, f"<ol><li>{area} 방문 전 희망 시간과 인원수를 먼저 정리합니다.</li><li>예산과 분위기를 알려주면 가능한 조건을 빠르게 맞춥니다.</li><li>출발 전 주대와 TC, 위치를 다시 확인합니다.</li></ol>", section_id)
+    if section_id == "checklist":
+        return _section(title, f"<ol><li>{area} 기준 주대와 TC를 먼저 확인합니다.</li><li>추가금 여부와 진행 조건을 상담 단계에서 정리합니다.</li><li>방문 전 위치, 인원, 시간대를 다시 맞춰 혼선을 줄입니다.</li></ol>", section_id)
+    if section_id == "route":
+        return _section(title, f"<ul><li>{area}: 중심 동선 기준으로 현재 위치와 도착 시간을 먼저 확인합니다.</li><li>{near}: 1차 후 이동이라면 대기와 이동 흐름을 함께 비교합니다.</li><li>{landmark}: 만남 장소를 기준으로 상담 조건을 빠르게 정리합니다.</li></ul>", section_id)
+    if section_id == "usecase":
+        return _section(title, f"<ul><li>혼술: {area} 혼술 문의는 예산과 분위기를 먼저 맞춥니다.</li><li>단체 모임: 인원수와 룸 가능 여부를 우선 확인합니다.</li><li>생일파티: 분위기와 동선을 함께 맞춰 조건을 정리합니다.</li></ul>", section_id)
+    if section_id == "faq":
+        return {
+            "id": "faq",
+            "title": "자주 묻는 질문",
+            "items": [
+                {
+                    "question": "사이즈는 어떤가요?",
+                    "answer": "당일 가능한 라인업 기준으로 취향과 분위기에 맞춰 안내합니다.",
+                },
+                {
+                    "question": "몇 명 있나요?",
+                    "answer": "시간대마다 달라져 문의 시점 기준으로 바로 확인해 드립니다.",
+                },
+            ],
+        }
+
+    count = 0 if item_target is None else max(0, min(3, int(item_target)))
+    items = [
+        {
+            "label": f"요점{index}",
+            "title": f"{title} 핵심 {index}",
+            "body": f"{area} 조건을 기준으로 상담 흐름과 확인 포인트를 정리하는 예시 문장입니다.",
+        }
+        for index in range(1, count + 1)
     ]
-    output["seo"] = intro["seo"]
-    output["brand_icon"] = intro.get("brand_icon", "")
-    output["sections"] = [intro["section"], *sections]
+    return {
+        "id": section_id,
+        "title": f"{area_text}호빠 {title}" if section_id in {"lineup", "no_bad_price"} else title,
+        "description": f"{area} 문의 흐름을 기준으로 핵심 조건을 먼저 정리합니다.",
+        "item_target": count,
+        "items": items,
+    }
+
+
+def build_sections(page: PageInput, plan: PagePlan, generated: dict, allow_fallback: bool) -> dict:
+    output = dict(generated or {})
+    output.pop("seo", None)
+    generated_by_id = generated_section_map(output)
+    sections: list[dict] = []
+
+    for variable in plan.variable_sections:
+        section_id = variable.section_id
+        section = dict(generated_by_id[section_id]) if section_id in generated_by_id else None
+        if section is None:
+            if not allow_fallback:
+                continue
+            section = dry_run_section(page, section_id, plan.section_item_targets.get(section_id))
+        section["id"] = section_id
+        section["title"] = str(section.get("title") or variable.title or AUTO_TITLES.get(section_id, section_id))
+        if section_id in COMMON_DETAIL_IDS:
+            section["item_target"] = plan.section_item_targets.get(section_id, 0)
+        sections.append(section)
+
+    faq = dict(generated_by_id["faq"]) if "faq" in generated_by_id else None
+    if faq is None and allow_fallback:
+        faq = dry_run_section(page, "faq")
+    if faq is not None:
+        faq["id"] = "faq"
+        if str(faq.get("title") or "").strip().lower() == "faq":
+            faq["title"] = "자주 묻는 질문"
+        faq["title"] = str(faq.get("title") or "자주 묻는 질문")
+        sections.append(faq)
+
+    output["sections"] = sections
     return output
 
 
 class DryRunProvider(ContentProvider):
     def generate(self, page: PageInput, plan: PagePlan) -> dict:
-        feature = escape(page.shop_feature or "방문 전 조건을 먼저 확인하는 운영")
-        price = escape(page.price_display)
-        tc = escape(page.tc_display)
-
-        sections = [
-            _section(
-                "영업 안내",
-                f"<ul><li>영업시간: {escape(page.hours or '방문 전 상담 확인')}</li><li>{feature}</li><li>문의 시 인원수와 희망 시간대를 먼저 확인합니다.</li></ul>",
-                "business",
-            ),
-            _section(
-                "가격 안내",
-                "<table><tbody>"
-                f"<tr><th>기본 주대</th><td>{price}</td><td>주대는 실제 방문조건에 따라 달라질 수 있습니다.</td></tr>"
-                f"<tr><th>TC</th><td>{tc}</td><td>진행 전 기준 인원과 시간을 다시 확인합니다.</td></tr>"
-                f"<tr><th>진행 기준</th><td>{'출장 기준' if page.is_dispatch else '방문 기준'}</td><td>방문 목적과 동선에 맞춰 안내합니다.</td></tr>"
-                "<tr><th>추가 확인</th><td>상담 기준</td><td>인원, 시간, 동선에 따라 최종 조건을 안내합니다.</td></tr>"
-                "</tbody></table>",
-                "price",
-            ),
-        ]
-
-        for variable in plan.variable_sections:
-            sections.append(self._variable_section(page, variable.section_id))
-
-        sections.extend(
-            [
-                _section(
-                    "자주 묻는 질문",
-                    f"<ul><li>{escape(page.area)} 처음 문의도 가능한가요? 인원과 예산을 알려주시면 순서대로 안내합니다.</li><li>주대와 TC는 방문 전 다시 확인합니다.</li></ul>",
-                    "faq",
-                ),
-                _section(
-                    "문의 안내",
-                    auto_body_for_section(page, "cta")
-                    or f"<p>{escape(page.area)} 조건을 비교 중이라면 현재 위치, 희망 시간, 인원수를 먼저 알려주세요.</p>",
-                    "cta",
-                ),
-                _section("관련 지역", "[ac3_link]", "links"),
-            ]
-        )
-
-        return apply_python_intro(page, {"sections": sections, "provider": "dry-run"})
-
-    def _variable_section(self, page: PageInput, section_id: str) -> dict:
-        auto_body = auto_body_for_section(page, section_id)
-        auto_titles = {
-            "first_visit": "처음방문 가이드",
-            "route": "인근지역 비교 동선",
-            "shop_profile": "업소명 집중 소개",
-            "usecase": "상황별 이용 안내",
-            "lineup": "초이스와 라인업 안내",
-            "checklist": "방문 전 체크리스트",
-            "no_bad_price": "내상방지와 정찰제",
-            "care_pickup": "케어와 픽업",
-            "dispatch_speed": "신속이동과 이동지역",
-        }
-        if auto_body:
-            return _section(auto_titles.get(section_id, section_id), auto_body, section_id)
-
-        area = escape(page.area)
-        landmark = escape(page.primary_landmark or page.area)
-        near = escape(page.primary_near or page.area)
-        shop = escape(page.shop_name or "추천 업소")
-        feature = escape(page.shop_feature or "방문 전 조건 확인")
-        commercial = escape(page.commercial_text or f"{page.area} 상권 흐름")
-
-        if section_id == "first_visit":
-            return _section("처음방문 가이드", f"<ol><li>{area} 방문 전 희망 시간과 인원수를 정리합니다.</li><li>{commercial}</li><li>출발 전 주대와 TC를 다시 확인합니다.</li></ol>", section_id)
-        if section_id == "route":
-            return _section("인근지역 비교 동선", f"<p>{landmark} 기준으로 찾는 분들은 {near} 동선까지 함께 비교하는 경우가 많습니다. 이동 시간을 줄이려면 출발 전 문의가 가장 효율적입니다.</p>", section_id)
-        if section_id == "shop_profile":
-            return _section("업소명 집중 소개", f"<p>{shop}은 {feature} 쪽을 중요하게 보는 분께 맞춰 안내합니다. 방문 전 위치와 이용 조건을 먼저 확인하세요.</p>", section_id)
-        if section_id == "usecase":
-            return _section("상황별 이용 안내", f"<ul><li>혼술 문의는 예산과 분위기를 먼저 맞춥니다.</li><li>단체나 생일파티는 룸 가능 여부를 먼저 확인합니다.</li><li>{area} 1차 후 이동 동선도 함께 봅니다.</li></ul>", section_id)
-        if section_id == "lineup":
-            return _section("초이스와 라인업 안내", f"<p>초이스는 당일 상황에 따라 달라질 수 있어 문의 시점의 가능 조건을 기준으로 안내합니다. {feature} 조건도 함께 확인합니다.</p>", section_id)
-        if section_id == "checklist":
-            return _section("방문 전 체크리스트", f"<ol><li>{area} 방문 전 희망 시간과 인원수를 정리합니다.</li><li>주대와 TC 기준을 먼저 확인합니다.</li><li>{commercial}</li></ol>", section_id)
-        if section_id == "no_bad_price":
-            return _section("내상방지와 정찰제", f"<p>{area}에서 바가지 걱정을 줄이려면 방문 전 주대와 TC 기준을 먼저 확인하는 것이 좋습니다. {commercial}</p>", section_id)
-        if section_id == "care_pickup":
-            return _section("케어와 픽업", f"<p>{landmark} 또는 {near} 인근에서 이동한다면 현재 위치를 기준으로 편한 동선을 먼저 안내합니다.</p>", section_id)
-        if section_id == "dispatch_speed":
-            return _section("신속이동과 이동지역", f"<p>{area} 출장 문의는 현재 위치와 시작 시간을 기준으로 가능 지역과 예상 도착 흐름을 확인합니다.</p>", section_id)
-        return _section(section_id, f"<p>{area} 조건을 기준으로 안내합니다.</p>", section_id)
+        return build_sections(page, plan, {"provider": "dry-run"}, allow_fallback=True)
 
 
 class GeminiProvider(ContentProvider):
@@ -189,7 +187,7 @@ class GeminiProvider(ContentProvider):
             raise ProviderError("Gemini response did not include generated text") from exc
 
         generated = parse_json_response(content) | {"provider": "gemini", "model": self.model}
-        return apply_python_intro(page, generated)
+        return build_sections(page, plan, generated, allow_fallback=False)
 
 
 def parse_json_response(text: str) -> dict:
